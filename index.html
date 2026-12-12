@@ -654,7 +654,18 @@
 
     <div class="aviso-flutuante" id="avisoFlutuante" role="status" aria-live="polite"></div>
 
-    <script src="conteudo.js"></script>
-    <script src="script.js"></script>
+    <!-- O conteudo.js muda a cada post novo. O "?v=" faz o navegador buscar sempre a versão
+         mais recente, em vez da cópia que ele guarda por alguns minutos (era por isso que um
+         post recém-publicado demorava a aparecer para quem já tinha aberto o blog). -->
+    <script>
+      (function () {
+        ['conteudo.js?v=' + Date.now(), 'script.js'].forEach(function (src) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = false; // mantém a ordem: primeiro o conteúdo, depois o script do site
+          document.body.appendChild(s);
+        });
+      })();
+    </script>
 </body>
 </html>

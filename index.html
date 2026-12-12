@@ -1,9 +1,26 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="scroll-behavior: smooth;">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estudante Sara – Jornada na Medicina | Blog de Medicina</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedLife · Estudante Sara – Jornada na Medicina</title>
+
+    <!-- Tema antes de pintar a página (evita o "flash" claro no modo escuro) -->
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                d.setAttribute('data-theme', t);
+            } catch (e) {
+                d.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -11,427 +28,633 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="theme-color" content="#FAF6F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17131F" media="(prefers-color-scheme: dark)">
 
-<!-- SEO Meta Tags -->
-<meta name="description" content="Blog da Estudante Sara - Acompanhe a jornada de uma estudante de Medicina compartilhando experiências, dicas de estudo, rotina acadêmica e reflexões sobre a vida na faculdade de medicina.">
-<meta name="keywords" content="medicina, estudante de medicina, blog médico, jornada acadêmica, dicas de estudo medicina, rotina de medicina, faculdade de medicina, Sara estudante">
-<meta name="author" content="Sara - Estudante de Medicina">
-<meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="blDY17KEaXj3HeBHFhhLeIdC8mRM2TkWWJEnG3EiNZo" />
-<link rel="canonical" href="https://sayasidu.github.io/medlife/">
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Blog da Estudante Sara - Acompanhe a jornada de uma estudante de Medicina compartilhando experiências, dicas de estudo, rotina acadêmica e reflexões sobre a vida na faculdade de medicina.">
+    <meta name="keywords" content="medicina, estudante de medicina, blog médico, jornada acadêmica, dicas de estudo medicina, rotina de medicina, faculdade de medicina, Sara estudante, MedLife">
+    <meta name="author" content="Sara - Estudante de Medicina">
+    <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="blDY17KEaXj3HeBHFhhLeIdC8mRM2TkWWJEnG3EiNZo" />
+    <link rel="canonical" href="https://sayasidu.github.io/medlife/">
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sayasidu.github.io/medlife/">
-<meta property="og:title" content="Estudante Sara – Jornada na Medicina">
-<meta property="og:description" content="Acompanhe os bastidores da minha graduação em Medicina: relatos diários, reflexões sinceras e dicas sobre a vida acadêmica.">
-<meta property="og:image" content="https://sayasidu.github.io/medlife/favicon.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="Estudante Sara - Blog de Medicina">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Estudante Sara">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sayasidu.github.io/medlife/">
+    <meta property="og:title" content="MedLife · Estudante Sara – Jornada na Medicina">
+    <meta property="og:description" content="Acompanhe os bastidores da minha graduação em Medicina: relatos diários, reflexões sinceras e dicas sobre a vida acadêmica.">
+    <meta property="og:image" content="https://sayasidu.github.io/medlife/favicon.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Estudante Sara - Blog de Medicina">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="MedLife · Estudante Sara">
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://sayasidu.github.io/medlife/">
-<meta name="twitter:title" content="Estudante Sara – Jornada na Medicina">
-<meta name="twitter:description" content="Blog sobre a jornada de uma estudante de Medicina">
-<meta name="twitter:image" content="https://sayasidu.github.io/medlife/favicon.png">
-<meta name="twitter:image:alt" content="Estudante Sara - Blog de Medicina">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://sayasidu.github.io/medlife/">
+    <meta name="twitter:title" content="MedLife · Estudante Sara – Jornada na Medicina">
+    <meta name="twitter:description" content="Blog sobre a jornada de uma estudante de Medicina">
+    <meta name="twitter:image" content="https://sayasidu.github.io/medlife/favicon.png">
+    <meta name="twitter:image:alt" content="Estudante Sara - Blog de Medicina">
 
-<!-- Schema.org for Google -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "name": "Estudante Sara - Medicina",
-  "description": "Blog sobre a jornada de uma estudante de Medicina",
-  "url": "https://sayasidu.github.io/medlife/",
-  "author": {
-    "@type": "Person",
-    "name": "Sara"
-  },
-  "inLanguage": "pt-BR"
-}
-</script>
+    <!-- Schema.org for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "MedLife · Estudante Sara",
+      "alternateName": "Estudante Sara - Medicina",
+      "description": "Blog sobre a jornada de uma estudante de Medicina",
+      "url": "https://sayasidu.github.io/medlife/",
+      "author": {
+        "@type": "Person",
+        "name": "Sara"
+      },
+      "inLanguage": "pt-BR"
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="midia/sara-avatar.webp" type="image/webp">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="top-bar">
-        <div class="container">
-            <div class="logo">Estudante Sara</div>
-            <div class="header-actions">
-                <button class="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
-                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
+
+    <!-- ===================== ÍCONES E RABISCOS (sprite SVG) ===================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+            <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+            <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z"/></symbol>
+            <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+            <symbol id="i-seta-volta" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+            <symbol id="i-seta-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+            <symbol id="i-seta-cima" viewBox="0 0 24 24"><path d="M12 19.5v-15M6 10.5l6-6 6 6"/></symbol>
+            <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+            <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+            <symbol id="i-compartilhar" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5Z" fill="currentColor" stroke="none"/></symbol>
+            <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+            <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20.2S4.5 15.6 4.5 9.8A4 4 0 0 1 12 7.6a4 4 0 0 1 7.5 2.2c0 5.8-7.5 10.4-7.5 10.4Z"/></symbol>
+            <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.4 3.1 7.8 8.5 8.5v2c-5.4.7-7.8 3.1-8.5 8.5h0c-.7-5.4-3.1-7.8-8.5-8.5v-2c5.4-.7 7.8-3.1 8.5-8.5Z" fill="currentColor" stroke="none"/></symbol>
+            <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4.5 10h11.5v4.5a5 5 0 0 1-5 5H9.5a5 5 0 0 1-5-5V10Z"/><path d="M16 11.5h1.3a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8 3.5c-.9 1.1.9 1.9 0 3.2M12 3.5c-.9 1.1.9 1.9 0 3.2"/></symbol>
+            <symbol id="i-lapis" viewBox="0 0 24 24"><path d="m4.5 19.5 1-4.3L16.2 4.5a1.8 1.8 0 0 1 2.6 0l.7.7a1.8 1.8 0 0 1 0 2.6L8.8 18.5l-4.3 1ZM14.5 6.2l3.3 3.3"/></symbol>
+            <symbol id="i-aspas" viewBox="0 0 24 24"><path d="M4 17.5c0-5.5 1.8-9 5.8-11l.9 1.6c-2.2 1.3-3.2 3-3.4 5h2.9v4.4H4Zm9.2 0c0-5.5 1.8-9 5.8-11l.9 1.6c-2.2 1.3-3.2 3-3.4 5H19.4v4.4h-6.2Z" fill="currentColor" stroke="none"/></symbol>
+            <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34Zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4Z"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></symbol>
+            <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 21v-7.5H16l.5-3.5h-3V8.2c0-1 .3-1.7 1.8-1.7h1.4V3.4A19 19 0 0 0 14.4 3C12 3 10 4.6 10 7.7V10H7.5v3.5H10V21h3.5Z"/></symbol>
+
+            <!-- ferramentas -->
+            <symbol id="i-planner" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.6"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4"/></symbol>
+            <symbol id="i-tarefas" viewBox="0 0 24 24"><path d="m4 6.5 1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5l1.5 1.5 3-3M12 7h8M12 13h8M12 19h5"/></symbol>
+            <symbol id="i-boletim" viewBox="0 0 24 24"><path d="M3.5 20h17M6.5 20v-7M11 20V5M15.5 20v-9M20 20v-5"/></symbol>
+            <symbol id="i-faltas" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.6"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9.8 13.3l4.4 4.4M14.2 13.3l-4.4 4.4"/></symbol>
+            <symbol id="i-leitura" viewBox="0 0 24 24"><path d="M12 7.2C10 5.6 7.4 5.2 4 5.2v13c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2v-13c-3.4 0-6 .4-8 2ZM12 7.2v13"/></symbol>
+            <symbol id="i-jogo" viewBox="0 0 24 24"><circle cx="7" cy="17.5" r="2.6"/><circle cx="17" cy="17.5" r="2.6"/><path d="M8.6 15.4 17 3.5M15.4 15.4 7 3.5"/></symbol>
+            <symbol id="i-linha" viewBox="0 0 24 24"><path d="M3.5 12h17M7 12V7.5M12 12v4.5M17 12V8.5"/><circle cx="7" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="17" cy="7" r="1.5"/></symbol>
+
+            <!-- além dos livros -->
+            <symbol id="i-amigos" viewBox="0 0 24 24"><path d="M9 18.5S3.5 15.2 3.5 10.9A2.9 2.9 0 0 1 9 9.3a2.9 2.9 0 0 1 5.5 1.6c0 4.3-5.5 7.6-5.5 7.6Z"/><path d="M14.2 6.3a2.7 2.7 0 0 1 6.3 1.3c0 3-2.7 5.5-4.6 6.9"/></symbol>
+            <symbol id="i-congresso" viewBox="0 0 24 24"><rect x="6" y="9" width="12" height="11.5" rx="2.2"/><path d="M9.5 9V7l2.5-3.5L14.5 7v2M9.5 14h5M9.5 17h3"/></symbol>
+            <symbol id="i-cuidar" viewBox="0 0 24 24"><path d="M5 19.5C5 11 10 6 19.5 5 18.5 14.5 13.5 19.5 5 19.5Z"/><path d="M5 19.5c3-5 6-8 10-10"/></symbol>
+
+            <!-- ramo de lavanda (ornamento da casa) -->
+            <symbol id="i-lavanda" viewBox="0 0 60 120">
+                <path d="M30 118C30 92 27 60 31 22" fill="none" stroke="var(--salvia)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M30 102C20 98 14 90 12 80c8 4 14 12 18 22Z" fill="var(--salvia)" opacity=".75"/>
+                <path d="M30 94c10-4 16-12 18-22-8 4-14 12-18 22Z" fill="var(--salvia)" opacity=".55"/>
+                <g fill="var(--lav)">
+                    <ellipse cx="25.5" cy="68" rx="3.2" ry="5.6" transform="rotate(-24 25.5 68)"/>
+                    <ellipse cx="34.5" cy="62" rx="3.2" ry="5.6" transform="rotate(24 34.5 62)" opacity=".8"/>
+                    <ellipse cx="25" cy="55" rx="3.1" ry="5.4" transform="rotate(-22 25 55)" opacity=".9"/>
+                    <ellipse cx="34.5" cy="49" rx="3.1" ry="5.4" transform="rotate(22 34.5 49)"/>
+                    <ellipse cx="25.8" cy="42.5" rx="2.9" ry="5.1" transform="rotate(-20 25.8 42.5)" opacity=".8"/>
+                    <ellipse cx="34.5" cy="37" rx="2.9" ry="5.1" transform="rotate(20 34.5 37)" opacity=".9"/>
+                    <ellipse cx="27" cy="31" rx="2.6" ry="4.7" transform="rotate(-16 27 31)"/>
+                    <ellipse cx="34" cy="26" rx="2.5" ry="4.4" transform="rotate(16 34 26)" opacity=".8"/>
+                    <ellipse cx="30.6" cy="17" rx="2.5" ry="5" transform="rotate(4 30.6 17)"/>
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Barra de progresso de leitura -->
+    <div class="progresso" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- ============================== CABEÇALHO ============================== -->
+    <header class="topo" id="topo">
+        <div class="wrap topo__linha">
+            <a class="marca" href="#inicio" aria-label="MedLife, por Estudante Sara — voltar ao início">
+                <img class="marca__selo" src="favicon.png" width="44" height="44" alt="">
+                <span class="marca__texto">
+                    <span class="marca__nome">MedLife</span>
+                    <span class="marca__por">por Estudante Sara</span>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#sobre" data-secao="sobre">Sobre mim</a>
+                <a href="#blog" data-secao="blog">Histórias</a>
+                <a href="#diario" data-secao="diario">Diário</a>
+                <a href="#jornada" data-secao="jornada">Jornada</a>
+                <a href="#student-life" data-secao="student-life">Além dos livros</a>
+                <a href="#estudos" data-secao="estudos">Ferramentas</a>
+                <a href="#album" data-secao="album" data-so-com-album hidden>Álbum</a>
+                <a href="#comentarios" data-secao="comentarios">Recados</a>
+            </nav>
+
+            <div class="topo__acoes">
+                <button class="botao-icone" type="button" id="abrirBusca" aria-label="Buscar no MedLife" title="Buscar ( / )">
+                    <svg class="ico"><use href="#i-busca"/></svg>
                 </button>
-                <button class="mobile-menu-toggle" aria-label="Menu de navegação" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                <button class="botao-icone theme-toggle" type="button" id="alternarTema" aria-label="Alternar entre modo claro e escuro" title="Alternar tema">
+                    <svg class="ico ico-sol"><use href="#i-sol"/></svg>
+                    <svg class="ico ico-lua"><use href="#i-lua"/></svg>
+                </button>
+                <button class="botao-menu" type="button" id="abrirSumario" aria-haspopup="dialog" aria-controls="sumario">
+                    <span class="botao-menu__tracos" aria-hidden="true"><i></i><i></i></span>
+                    <span class="botao-menu__rotulo">Menu</span>
                 </button>
             </div>
-            <nav class="nav-links" role="navigation" aria-label="Navegação principal">
-                <a href="#inicio">Início</a>
-                <a href="#sobre">Sobre Mim</a>
-                <a href="#blog">Blog</a>
-                <a href="#diario">Diário</a>
-                <a href="#student-life">Student Life</a>
-                <a href="#estudos">Estudos</a>
-                <a href="#modulo">Módulo</a>
-                <a href="#comentário">Comentário</a>
-            </nav>
         </div>
     </header>
 
-    <!-- Barra de progresso de leitura -->
-    <div class="reading-progress" id="readingProgress"></div>
+    <main id="conteudo">
 
-    <main>
-        <section class="hero" id="inicio">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <p class="hero-subtitle">✨ Bem-vindo ao meu cantinho</p>
-                    <h1>Oi! Eu sou a Sara 💙</h1>
-                    <p class="hero-description">
+        <!-- ================================ CAPA ================================ -->
+        <section class="capa" id="inicio">
+            <div class="wrap capa__grade">
+                <div class="capa__texto">
+                    <p class="etiqueta" data-entra style="--i:0">
+                        <span class="etiqueta__ponto" aria-hidden="true"></span>
+                        <span id="saudacao">Bem-vindo(a) ao meu cantinho</span>
+                    </p>
+
+                    <h1 class="capa__titulo">
+                        <span class="capa__linha" data-entra style="--i:1">Oi! Eu sou</span>
+                        <span class="capa__linha" data-entra style="--i:2">a <em class="capa__nome">Sara<svg class="risco" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17C52 6 96 22 148 12s96-6 148 4" pathLength="1"/></svg></em><svg class="capa__coracao" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coracao"/></svg></span>
+                    </h1>
+
+                    <p class="capa__bilhete mao" data-entra style="--i:3">
+                        <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M56 34C40 36 18 30 8 10M8 10l-3 10M8 10l10 3"/></svg>
+                        ou Sarinha, se a gente já for íntimo
+                    </p>
+
+                    <p class="capa__descricao" data-entra style="--i:4">
                         Aqui eu compartilho minha jornada na medicina — as alegrias, os perrengues, aquele café que salvou o dia e tudo que aprendo pelo caminho. Se você também está nessa vida de estudante, vem comigo! Prometo que não vai se sentir sozinho(a). ☕
                     </p>
-                    <div class="hero-actions">
-                        <a class="btn primary" href="#blog">Vem ler minhas histórias</a>
-                        <a class="btn ghost" href="#diario">Espia meu diário</a>
+
+                    <div class="capa__acoes" data-entra style="--i:5">
+                        <a class="btn btn--cheio" href="#blog">
+                            <span>Vem ler minhas histórias</span>
+                            <span class="btn__seta"><svg class="ico"><use href="#i-seta"/></svg></span>
+                        </a>
+                        <a class="btn btn--linha" href="#diario">Espia meu diário</a>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="hero-card">
-                        <div class="embed-container">
-                            <iframe loading="lazy" title="Design do diário da Estudante Sara" src="https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+
+                <figure class="retrato" data-entra style="--i:3">
+                    <div class="retrato__moldura" id="retratoMoldura">
+                        <picture>
+                            <source srcset="midia/sara-avatar.webp" type="image/webp">
+                            <img src="midia/sara-avatar.jpg" width="670" height="1192" alt="Avatar animado da Sara: cabelos escuros ondulados, jaleco branco e pijama cirúrgico verde, acenando com uma xícara de café na mão, em um café aconchegante com plantas." fetchpriority="high">
+                        </picture>
+                        <button class="retrato__play" type="button" id="retratoPlay">
+                            <svg class="ico"><use href="#i-play"/></svg>
+                            <span>dar play no meu oi</span>
+                        </button>
+                    </div>
+                    <div class="selo" aria-hidden="true">
+                        <svg class="selo__giro" viewBox="0 0 200 200">
+                            <defs><path id="selo-circulo" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+                            <text><textPath href="#selo-circulo" textLength="456" lengthAdjust="spacing">MEDLIFE ✦ O DIÁRIO DA SARA ✦ CAFÉ, JALECO &amp; HISTÓRIAS ✦</textPath></text>
+                        </svg>
+                        <img src="favicon.png" width="64" height="64" alt="">
+                    </div>
+                    <svg class="retrato__brilho retrato__brilho--a" aria-hidden="true"><use href="#i-brilho"/></svg>
+                    <svg class="retrato__brilho retrato__brilho--b" aria-hidden="true"><use href="#i-brilho"/></svg>
+                    <figcaption class="mao">
+                        eu, em versão animada
+                        <a id="retratoCanva" href="https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?utm_content=DAG28MSMbDM&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener">ver design completo ↗</a>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- números da jornada -->
+            <div class="wrap">
+                <dl class="numeros" id="numeros" data-revela>
+                    <div class="numero">
+                        <dt>dias de Medicina</dt>
+                        <dd><b id="numDias">—</b><span>desde 4 de agosto de 2023, o dia da aprovação</span></dd>
+                    </div>
+                    <div class="numero">
+                        <dt>semestre</dt>
+                        <dd><b><span id="numSemestre">7</span><sup>º</sup></b><span id="numSemestreNota">de 12 — mais da metade do caminho</span></dd>
+                    </div>
+                    <div class="numero">
+                        <dt>ferramentas</dt>
+                        <dd><b id="numFerramentas">7</b><span>feitas aqui, pra usar à vontade</span></dd>
+                    </div>
+                    <div class="numero">
+                        <dt>cafés</dt>
+                        <dd><b class="numero__infinito">∞</b><span>parei de contar faz tempo</span></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- faixa corrida -->
+        <div class="faixa" aria-hidden="true">
+            <div class="faixa__trilho">
+                <span>café passado</span><i>✦</i><span>tutoria</span><i>✦</i><span>UBS</span><i>✦</i><span>sutura</span><i>✦</i><span>desespero controlado</span><i>✦</i><span>amizades que viram família</span><i>✦</i><span>pequenas vitórias</span><i>✦</i><span>semana de prova</span><i>✦</i>
+                <span>café passado</span><i>✦</i><span>tutoria</span><i>✦</i><span>UBS</span><i>✦</i><span>sutura</span><i>✦</i><span>desespero controlado</span><i>✦</i><span>amizades que viram família</span><i>✦</i><span>pequenas vitórias</span><i>✦</i><span>semana de prova</span><i>✦</i>
+            </div>
+        </div>
+
+        <!-- ============================== SOBRE MIM ============================== -->
+        <section class="secao sobre" id="sobre">
+            <div class="wrap sobre__grade">
+                <header class="secao__cab sobre__cab" data-revela>
+                    <p class="cap"><span>Capítulo 01</span> Prazer!</p>
+                    <h2 class="titulo">Deixa eu me apresentar <em>melhor</em></h2>
+                </header>
+
+                <aside class="cracha" aria-label="Crachá da Sara" data-revela>
+                    <span class="cracha__cordao" aria-hidden="true"></span>
+                    <span class="cracha__presilha" aria-hidden="true"></span>
+                    <div class="cracha__foto">
+                        <picture>
+                            <source srcset="midia/sara-avatar.webp" type="image/webp">
+                            <img src="midia/sara-avatar.jpg" alt="" width="670" height="1192" loading="lazy">
+                        </picture>
+                    </div>
+                    <p class="cracha__nome">Sara</p>
+                    <p class="cracha__apelido mao">Sarinha, pros íntimos</p>
+                    <dl class="cracha__dados">
+                        <div><dt>Curso</dt><dd>Medicina</dd></div>
+                        <div><dt>Semestre</dt><dd><span id="crachaSemestre">7º</span> de 12</dd></div>
+                        <div><dt>Desde</dt><dd>agosto de 2023</dd></div>
+                        <div><dt>Combustível</dt><dd>café (ou chá)</dd></div>
+                        <div><dt>Time</dt><dd>IA, sim!</dd></div>
+                    </dl>
+                    <div class="cracha__rodape" aria-hidden="true">
+                        <span class="cracha__barras"></span>
+                        <img src="favicon.png" width="34" height="34" alt="">
+                    </div>
+                </aside>
+
+                <div class="sobre__texto prosa" data-revela>
+                    <p class="capitular">
+                        Oi! Pode me chamar de Sara (ou Sarinha, se a gente já for íntimo 😄). Sou estudante de medicina e, olha, que jornada tem sido essa!
+                        Criei esse espaço porque acredito que compartilhar o que vivemos na faculdade é uma forma de transformar a solidão em companhia,
+                        o desespero em risada e os perrengues em aprendizados.
+                    </p>
+                    <p>
+                        Aqui você vai encontrar meu dia a dia sem filtro: desde aquela aula que não entrou na cabeça de jeito nenhum até as pequenas vitórias
+                        que fazem tudo valer a pena. Meu objetivo? Somar na vida de quem também está nessa caminhada — seja com uma dica de estudo,
+                        uma palavra de incentivo ou simplesmente mostrando que a gente não precisa ter tudo sob controle o tempo todo.
+                    </p>
+                    <p class="sobre__convite">
+                        Se você está aqui, já é bem-vindo(a). Senta aí, pega um café (ou chá, se preferir) e vamos juntos! 💙
+                    </p>
+                    <p class="assinatura mao">com carinho, Sara</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== HISTÓRIAS ============================== -->
+        <section class="secao historias" id="blog">
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Capítulo 02</span> Histórias</p>
+                    <h2 class="titulo">Minhas histórias e <em>reflexões</em></h2>
+                    <p class="secao__intro">Aqui eu me solto mais! São aqueles textos que precisavam sair da cabeça — reflexões, descobertas, desabafos e tudo que merece um espacinho maior para respirar.</p>
+                </header>
+
+                <!-- Busca e filtros -->
+                <div class="filtros" data-revela>
+                    <label class="campo-busca">
+                        <svg class="ico"><use href="#i-busca"/></svg>
+                        <span class="so-leitor">Buscar posts do blog</span>
+                        <input type="search" id="blogSearch" placeholder="Buscar posts..." autocomplete="off">
+                    </label>
+                    <div class="filtros__grupo">
+                        <span class="filtros__rotulo">Temas</span>
+                        <div class="fichas" id="categoryFilters" role="group" aria-label="Filtrar por tema"></div>
+                    </div>
+                    <div class="filtros__grupo">
+                        <span class="filtros__rotulo">Arquivo</span>
+                        <div class="fichas" id="archiveFilters" role="group" aria-label="Filtrar por mês"></div>
+                    </div>
+                </div>
+
+                <p class="so-leitor" id="historiasStatus" role="status" aria-live="polite"></p>
+                <div id="historiasLista" class="historias__lista">
+                    <noscript><p class="aviso">Ative o JavaScript do navegador para ler as histórias. 💜</p></noscript>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================== DIÁRIO =============================== -->
+        <section class="secao diario" id="diario">
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Capítulo 03</span> Dia a dia</p>
+                    <h2 class="titulo">Diário de <em>bordo</em></h2>
+                    <p class="secao__intro">Aqui eu registro o dia a dia, sem muita cerimônia. É tipo um "oi, gente, olha só o que aconteceu hoje" — porque às vezes a gente só precisa desabafar mesmo, né?</p>
+                </header>
+                <div id="diarioLista" class="diario__lista">
+                    <noscript><p class="aviso">Ative o JavaScript do navegador para ver o diário. 💜</p></noscript>
+                </div>
+                <div class="diario__mais" id="diarioMais" hidden>
+                    <button class="btn btn--contorno" type="button" id="diarioMaisBotao">Ver registros mais antigos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================== JORNADA =============================== -->
+        <section class="secao jornada tema-noite" id="jornada">
+            <span id="modulo" class="ancora" aria-hidden="true"></span>
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Capítulo 04</span> Linha do tempo</p>
+                    <h2 class="titulo">A jornada, <em>capítulo por capítulo</em></h2>
+                    <p class="secao__intro">Da aprovação até hoje, cada fase é um capítulo — com os módulos, os desafios e aquele mix de emoções que só quem vive sabe.</p>
+                </header>
+
+                <!-- trilha dos 12 semestres -->
+                <div class="trilha" data-revela>
+                    <div class="trilha__cab">
+                        <p class="trilha__agora"><span class="trilha__pulso" aria-hidden="true"></span> <span id="trilhaResumo">Semestre 7 de 12</span></p>
+                        <button class="link-seta" type="button" id="irParaAgora">ir para o capítulo de agora <svg class="ico"><use href="#i-seta"/></svg></button>
+                    </div>
+                    <ol class="trilha__pontos" id="trilhaPontos" aria-label="Os 12 semestres do curso"></ol>
+                    <div class="trilha__ciclos" aria-hidden="true">
+                        <span style="--col: 1 / span 4">ciclo básico</span>
+                        <span style="--col: 5 / span 4">ciclo clínico</span>
+                        <span style="--col: 9 / span 4">internato</span>
+                    </div>
+                </div>
+
+                <div class="capitulos" data-revela>
+                    <div class="capitulos__indice" id="capitulosIndice" role="tablist" aria-label="Capítulos da jornada"></div>
+                    <div class="capitulos__pagina" id="capitulosPagina">
+                        <noscript><p class="aviso">Ative o JavaScript do navegador para folhear os capítulos. 💜</p></noscript>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== ALÉM DOS LIVROS =========================== -->
+        <section class="secao alem" id="student-life">
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Capítulo 05</span> Vida de estudante</p>
+                    <h2 class="titulo">Vida de estudante: <em>além dos livros</em></h2>
+                    <p class="secao__intro">Porque a medicina não é só estudar — tem os momentos que a gente leva pra vida, as amizades que viram família e o autocuidado que salva a gente nos dias difíceis.</p>
+                </header>
+
+                <div class="alem__grade">
+                    <article class="verdade" data-revela style="--i:0; --tom: var(--lav); --tom-nevoa: var(--lav-nevoa)">
+                        <div class="verdade__topo">
+                            <span class="verdade__num" aria-hidden="true">i.</span>
+                            <span class="verdade__icone"><svg class="ico"><use href="#i-amigos"/></svg></span>
                         </div>
-                        <a href="https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?utm_content=DAG28MSMbDM&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener" style="font-size: 0.85rem; color: var(--text-light); text-align: center; display: block; margin-top: 12px;">Ver design completo</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="about" id="sobre">
-            <div class="container">
-                <h2>Deixa eu me apresentar melhor 💜</h2>
-                <p>
-                    Oi! Pode me chamar de Sara (ou Sarinha, se a gente já for íntimo 😄). Sou estudante de medicina e, olha, que jornada tem sido essa!
-                    Criei esse espaço porque acredito que compartilhar o que vivemos na faculdade é uma forma de transformar a solidão em companhia,
-                    o desespero em risada e os perrengues em aprendizados.
-                </p>
-                <p>
-                    Aqui você vai encontrar meu dia a dia sem filtro: desde aquela aula que não entrou na cabeça de jeito nenhum até as pequenas vitórias
-                    que fazem tudo valer a pena. Meu objetivo? Somar na vida de quem também está nessa caminhada — seja com uma dica de estudo,
-                    uma palavra de incentivo ou simplesmente mostrando que a gente não precisa ter tudo sob controle o tempo todo.
-                </p>
-                <p>
-                    Se você está aqui, já é bem-vindo(a). Senta aí, pega um café (ou chá, se preferir) e vamos juntos! 💙
-                </p>
-            </div>
-        </section>
-
-        <section class="blog" id="blog">
-    <div class="container">
-        <div class="section-intro">
-            <h2>Minhas histórias e reflexões ✍️</h2>
-            <p>Aqui eu me solto mais! São aqueles textos que precisavam sair da cabeça — reflexões, descobertas, desabafos e tudo que merece um espacinho maior para respirar.</p>
-        </div>
-
-        <!-- Barra de busca e filtros -->
-        <div class="blog-controls">
-            <div class="search-box">
-                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.35-4.35"></path>
-                </svg>
-                <input type="text" id="blogSearch" placeholder="Buscar posts..." aria-label="Buscar posts do blog">
-            </div>
-            <div class="category-filters" id="categoryFilters">
-                <!-- Será preenchido dinamicamente -->
-            </div>
-        </div>
-
-        <div class="blog-layout">
-            <!-- Os posts serão adicionados aqui automaticamente pelo JavaScript -->
-            <aside class="blog-sidebar">
-                <div class="sidebar-card">
-                    <h4>Temas favoritos</h4>
-                    <ul id="sidebar-temas">
-                        <!-- Será preenchido automaticamente -->
-                    </ul>
-                </div>
-                <div class="sidebar-card">
-                    <h4>Arquivo mensal</h4>
-                    <ul id="sidebar-arquivo">
-                        <!-- Será preenchido automaticamente -->
-                    </ul>
-                </div>
-            </aside>
-        </div>
-    </div>
-</section>
-
-        <section class="daily" id="diario">
-            <div class="container">
-                <div class="section-intro">
-                    <h2>Diário de bordo 📖</h2>
-                    <p>Aqui eu registro o dia a dia, sem muita cerimônia. É tipo um "oi, gente, olha só o que aconteceu hoje" — porque às vezes a gente só precisa desabafar mesmo, né?</p>
-                </div>
-                <div class="daily-feed">
-                     <article class="daily-entry">
-                        <span class="entry-date">10 de Outubro · Sexta</span>
-                        <h3>Semana de guerra: eu venci.</h3>
-                        <p>Tirei o jaleco da guerra e sobrevivi a mais uma semana caótica — duas provas, uma de habilidades cirúrgicas e outra de clínica médica. Foi suor, café e um leve toque de desespero, mas venci.</p>
-                        <a href="#" class="entry-link">Ler mais detalhes</a>
-                    </article>
-                    <article class="daily-entry">
-                        <span class="entry-date">06 de Outubro · Segunda</span>
-                        <h3>TPP - Tensão Pré Prova</h3>
-                        <p>Clima tenso entre os brothers. UBS com paciente psiquiátrico, prova de Técnica Cirúrgica, e eu fingindo estabilidade emocional pra não perder a sanidade e o respeito dos preceptores.</p>
-                        <a href="#" class="entry-link">Ler mais detalhes</a>
-                    </article>
-                    <article class="daily-entry">
-                        <span class="entry-date">05 de Outubro · Domingo</span>
-                        <h3>Estudismo</h3>
-                        <p>Dupla do dia: café e desespero — combinação clássica para quem tem prova de Técnica Cirúrgica e nenhuma vontade de encarar o bisturi dos livros. Conclusão científica: produzi um site, zero neurônios úteis. Diagnóstico final? Inutilidade aguda em tom maior.</p>
-                        <a href="#" class="entry-link">Ler mais detalhes</a>
-                    </article>
-                    <article class="daily-entry">
-                        <span class="entry-date">29 de Setembro · Segunda</span>
-                        <h3>Manhã no laboratório de habilidades</h3>
-                        <p>Dupla com meu amigo Tygas (nome fictício) na aula de Técnica Cirúrgica. Treinamos sutura Donatti e simples — primeira do semestre (a minha não vale). Mãos trêmulas, mas coordenação vindo aí.</p>
-                        <a href="#" class="entry-link">Ler mais detalhes</a>
-                    </article>
-                    <article class="daily-entry">
-                        <span class="entry-date">22 de Setembro · Segunda</span>
-                        <h3>UBS Time + Descanço</h3>
-                        <p>UBS Quilombo, dois pacientes incríveis e uma tarde mergulhada na tutoria de terça. Medicina me cansa, mas me preenche.</p>
-                        <a href="#" class="entry-link">Ver fotos do dia</a>
-                    </article>
-                    <article class="daily-entry">
-                        <span class="entry-date">25 de Setembro · Quinta</span>
-                        <h3>Última dia de Clínica Médica Geral</h3>
-                        <p>Último dia de Clínica Médica na Clínica Integrada. Dois atendimentos, muita troca e boas risadas com meu amigo Matthew (nome artístico, claro).</p>
-                        <a href="#" class="entry-link">Abrir resumo rápido</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="student-life" id="student-life">
-            <div class="container">
-                <div class="section-intro">
-                    <h2>Vida de estudante: além dos livros 🌟</h2>
-                    <p>Porque a medicina não é só estudar — tem os momentos que a gente leva pra vida, as amizades que viram família e o autocuidado que salva a gente nos dias difíceis.</p>
-                </div>
-                <div class="highlight-grid">
-                    <article class="highlight-card">
-                        <h3>💙 As amizades que a faculdade me deu</h3>
+                        <h3>As amizades que a faculdade me deu</h3>
                         <p>Não subestime o poder de ter pessoas ao seu lado nessa jornada. São esses amigos que vão entender seu surto às 3h da manhã antes da prova, dividir o lanche quando o dinheiro tá curto e comemorar cada vitória como se fosse deles também. E olha, cultivar uma boa relação com os professores é tão importante quanto — eles foram estudantes um dia e podem te ajudar muito!</p>
                     </article>
-                    <article class="highlight-card">
-                        <h3>📚 Congressos, ligas e aquele networking</h3>
+                    <article class="verdade" data-revela style="--i:1; --tom: var(--mel); --tom-nevoa: var(--mel-nevoa)">
+                        <div class="verdade__topo">
+                            <span class="verdade__num" aria-hidden="true">ii.</span>
+                            <span class="verdade__icone"><svg class="ico"><use href="#i-congresso"/></svg></span>
+                        </div>
+                        <h3>Congressos, ligas e aquele networking</h3>
                         <p>Além de aprender muito, você conhece gente nova, troca experiências e — confessa — ainda pega aqueles lanches de congresso que são sempre uma delícia. Vale muito a pena se jogar nessas oportunidades!</p>
                     </article>
-                    <article class="highlight-card">
-                        <h3>🧘‍♀️ Cuidar de mim (porque eu também importo)</h3>
+                    <article class="verdade" data-revela style="--i:2; --tom: var(--salvia); --tom-nevoa: var(--salvia-nevoa)">
+                        <div class="verdade__topo">
+                            <span class="verdade__num" aria-hidden="true">iii.</span>
+                            <span class="verdade__icone"><svg class="ico"><use href="#i-cuidar"/></svg></span>
+                        </div>
+                        <h3>Cuidar de mim (porque eu também importo)</h3>
                         <p>Olha, eu sei que é difícil. Tem semana que parece que não dá tempo nem de respirar. Mas se você não se cuidar, o corpo e a mente cobram — e cobram caro. Então, por favor, não se esqueça de você no meio dessa correria toda. Durma, coma direito, se movimente, descanse. Você merece.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-       <section class="studies" id="estudos">
-    <div class="container">
-        <div class="section-intro">
-            <h2>Minha caixa de ferramentas 🛠️</h2>
-            <p>Organização é tudo! Aqui eu compartilho as ferramentas que me ajudam a manter a sanidade em dia. Pode usar à vontade — se ajudou a mim, vai ajudar você também!</p>
-        </div>
-        
-        <div class="highlight-grid">
-            <article class="highlight-card" style="background: linear-gradient(135deg, rgba(63, 94, 251, 0.08), rgba(140, 84, 255, 0.08)); border: 2px solid #4f46e5;">
-                <div style="font-size: 48px; margin-bottom: 16px;">📋</div>
-                <h3>Gerenciador de Tarefas</h3>
-                <p>Organize seu dia, acompanhe seu progresso e faça reflexões diárias sobre sua jornada acadêmica. Ferramenta interativa completa!</p>
-                <a href="tarefas.html" class="btn primary" style="display: inline-block; margin-top: 16px; text-decoration: none;">
-                    Acessar Minhas Tarefas →
-                </a>
-            </article>
-            
-            <article class="highlight-card" style="background: linear-gradient(135deg, rgba(63, 94, 251, 0.08), rgba(140, 84, 255, 0.08)); border: 2px solid #4f46e5;">
-                <div style="font-size: 48px; margin-bottom: 16px;">🗒️</div>
-                <h3>Calculadora de Boletim</h3>
-                <p>Organize suas notas e acompanhe seu desempenho acadêmico</p>
-                <a href="boletim.html" class="btn primary" style="display: inline-block; margin-top: 16px; text-decoration: none;">
-                    Acessar Meu Boletim →
-                </a>
-            </article>
-
-             <article class="highlight-card" style="background: linear-gradient(135deg, rgba(63, 94, 251, 0.08), rgba(140, 84, 255, 0.08)); border: 2px solid #4f46e5;">
-                <div style="font-size: 48px; margin-bottom: 16px;">🗒️</div>
-                <h3>Planejador de Estudos</h3>
-                <p>Organize suas estudos e acompanhe seu desempenho acadêmico</p>
-                <a href="plannerstudy.html" class="btn primary" style="display: inline-block; margin-top: 16px; text-decoration: none;">
-                    Acessar Meu Planner →
-                </a>
-            </article>
-
-            <article class="highlight-card" style="background: linear-gradient(135deg, rgba(63, 94, 251, 0.08), rgba(140, 84, 255, 0.08)); border: 2px solid #4f46e5;">
-                <div style="font-size: 48px; margin-bottom: 16px;">🔪</div>
-                <h3>Jogo de Instrumentação Cirúrgica</h3>
-                <p>Aprenda de forma interativa os principais instrumentos cirúrgicos e suas funções. Teste seu conhecimento!</p>
-                <a href="instrumentação.html" class="btn primary" style="display: inline-block; margin-top: 16px; text-decoration: none;">
-                    Jogar Agora →
-                </a>
-            </article>
-
-        </div>
-    </div>
-</section>
-        
-        <section class="module" id="modulo">
-            <div class="container">
-                <div class="section-intro">
-                    <h2>Meu 5º semestre 📚</h2>
-                    <p>Deixa eu te contar como tá sendo esse semestre — os módulos, os desafios e aquele mix de emoções que só quem vive sabe. Vem acompanhar!</p>
-                </div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <span class="timeline-week">Semanas 1-3</span>
-                        <div>
-                            <h3>Fisiologia da Dor</h3>
-                            <p>Revisão de anatomia, fisiologia básica e organização dos materiais principais sobre a dor - módulo tranquilo</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-week">Semanas 3-6</span>
-                        <div>
-                            <h3>Módulo 2 - Clínica do Aparelho Digestório</h3>
-                            <p>Tutoria: discussão de casos clínicos do Aparelho Digestório, risadas entre lágrimas, e aquele desespero coletivo que, milagrosamente, acaba dando certo (Assim espero).</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-week">Semanas 6-8</span>
-                        <div>
-                            <h3>Módulo 3 - Bases Clínica da Infectologia</h3>
-                            <p>desfile de bactérias, vírus e desesperos. Casos clínicos temperados com esperança ilusória, surtos ocasionais (mentais e infecciosos) e, surpreendentemente, bons resultados no final — milagre ou resistência cruzada, ninguém sabe.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-week">Semanas 9-10</span>
-                        <div>
-                            <h3>Avaliação &amp; Reflexão</h3>
-                            <p>Provas práticas, portfólios reflexivos e planejamento para o próximo ciclo e choros de alívio ou de desespero.</p>
-                        </div>
-                    </div>
+        <!-- ============================= FERRAMENTAS ============================= -->
+        <section class="secao ferramentas" id="estudos">
+            <span id="ferramentas" class="ancora" aria-hidden="true"></span>
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Capítulo 06</span> Feito à mão</p>
+                    <h2 class="titulo">Minha caixa de <em>ferramentas</em></h2>
+                    <p class="secao__intro">Organização é tudo! Aqui eu compartilho as ferramentas que me ajudam a manter a sanidade em dia. Pode usar à vontade — se ajudou a mim, vai ajudar você também!</p>
+                </header>
+                <div class="caixa" id="ferramentasLista">
+                    <noscript>
+                        <p class="aviso">
+                            <a href="plannerstudy.html">Planejador de Estudos</a> ·
+                            <a href="tarefas.html">Gerenciador de Tarefas</a> ·
+                            <a href="boletim.html">Calculadora de Boletim</a> ·
+                            <a href="faltas.html">Controle de Faltas</a> ·
+                            <a href="leitura.html">Calculadora de Leitura</a> ·
+                            <a href="instrumentação.html">Jogo de Instrumentação Cirúrgica</a> ·
+                            <a href="mindtimeline.html">Reforma Psiquiátrica Brasileira</a>
+                        </p>
+                    </noscript>
                 </div>
             </div>
         </section>
 
-        <section class="comments" id="comentarios">
-    <div class="container">
-        <div class="section-intro">
-            <h2>💬 Vamos conversar?</h2>
-            <p>Adoraria saber o que você achou! Deixa uma mensagem aqui, compartilha sua experiência ou só manda um oi mesmo. Vou ficar muito feliz em te ler! 💙</p>
-        </div>
+        <!-- ================================ ÁLBUM ================================ -->
+        <section class="secao album" id="album" hidden>
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Álbum</span> Em fotos</p>
+                    <h2 class="titulo">Guardados na <em>memória</em></h2>
+                </header>
+                <div class="album__grade" id="albumLista"></div>
+            </div>
+        </section>
 
-        <!-- Formulário de Comentários -->
-        <div class="comment-form-wrapper">
-            <form id="commentForm" action="https://formspree.io/f/myznbeze" method="POST" class="comment-form">
-                <div class="form-group">
-                    <label for="commentName">Nome *</label>
-                    <input type="text" name="name" id="commentName" placeholder="Seu nome" required maxlength="50">
-                </div>
-                
-                <div class="form-group">
-                    <label for="commentEmail">E-mail (opcional)</label>
-                    <input type="email" name="email" id="commentEmail" placeholder="seu@email.com" maxlength="100">
-                </div>
-                
-                <div class="form-group">
-                    <label for="commentText">Seu comentário *</label>
-                    <textarea name="message" id="commentText" placeholder="Escreva seu comentário..." required maxlength="500"></textarea>
-                    <div class="char-counter">
-                        <span id="charCount">0</span>/500 caracteres
+        <!-- =============================== RECADOS =============================== -->
+        <section class="secao recados" id="comentarios">
+            <div class="wrap">
+                <header class="secao__cab" data-revela>
+                    <p class="cap"><span>Capítulo 07</span> Recados</p>
+                    <h2 class="titulo">Vamos <em>conversar?</em></h2>
+                    <p class="secao__intro">Adoraria saber o que você achou! Deixa uma mensagem aqui, compartilha sua experiência ou só manda um oi mesmo. Vou ficar muito feliz em te ler! 💙</p>
+                </header>
+
+                <div class="recados__grade">
+                    <!-- Formulário de Comentários (Formspree) -->
+                    <div class="carta" data-revela>
+                        <div class="carta__selo" aria-hidden="true"><img src="favicon.png" width="48" height="48" alt=""></div>
+                        <p class="carta__para mao">para: Sara</p>
+                        <form id="commentForm" action="https://formspree.io/f/myznbeze" method="POST" class="carta__form">
+                            <div class="campo">
+                                <label for="commentName">Nome *</label>
+                                <input type="text" name="name" id="commentName" placeholder="Seu nome" required maxlength="50" autocomplete="name">
+                            </div>
+                            <div class="campo">
+                                <label for="commentEmail">E-mail <span>(opcional)</span></label>
+                                <input type="email" name="email" id="commentEmail" placeholder="seu@email.com" maxlength="100" autocomplete="email">
+                            </div>
+                            <div class="campo campo--texto">
+                                <label for="commentText">Seu comentário *</label>
+                                <textarea name="message" id="commentText" placeholder="Escreva seu comentário..." required maxlength="500" rows="5"></textarea>
+                                <p class="campo__conta"><span id="charCount">0</span>/500 caracteres</p>
+                            </div>
+
+                            <input type="hidden" name="_subject" value="Novo comentário no blog Estudante Sara">
+                            <input type="hidden" name="_next" value="https://sayasidu.github.io/medlife/#comentarios">
+                            <input type="text" name="_gotcha" class="so-leitor" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                            <button type="submit" class="btn btn--cheio">
+                                <span>Enviar comentário</span>
+                                <span class="btn__seta"><svg class="ico"><use href="#i-seta"/></svg></span>
+                            </button>
+                            <p class="carta__nota">Os recados aparecem no mural depois que eu leio e aprovo.</p>
+                        </form>
+                        <div id="formStatus" role="status" aria-live="polite" hidden></div>
                     </div>
+
+                    <!-- Comentários aprovados -->
+                    <div class="mural" id="recadosLista" aria-label="Mural de recados"></div>
                 </div>
-                
-                <input type="hidden" name="_subject" value="Novo comentário no blog Estudante Sara">
-                <input type="hidden" name="_next" value="https://sayasidu.github.io/medlife/#comentarios">
-                
-                <button type="submit" class="btn primary">Enviar Comentário ✨</button>
-            </form>
-            
-            <div id="formStatus" style="display: none;"></div>
-        </div>
+            </div>
+        </section>
+    </main>
 
-        <!-- Grid de Comentários Aprovados - Estilo Diário -->
-        <div class="comments-feed">
-            <!-- Comentário 1 - Sara -->
-            <article class="comment-entry">
-                <span class="comment-author-badge">Sara - Autora 💙</span>
-                <h3>Oi, bem-vindo(a)! ✨</h3>
-                <p>Esse espacinho aqui é nosso! Pode deixar sua mensagem, contar como tá sendo sua jornada, desabafar, celebrar ou só dizer um "oi" mesmo. Quero muito saber o que você tem a dizer! Vamos conversar? 💙</p>
-            </article>
+    <!-- =============================== RODAPÉ =============================== -->
+    <footer class="rodape tema-noite">
+        <div class="wrap">
+            <div class="rodape__topo">
+                <p class="rodape__frase">Obrigada por passar <em>por aqui.</em></p>
+                <p class="rodape__assina mao">volte sempre — Sara</p>
+                <svg class="rodape__lavanda" aria-hidden="true"><use href="#i-lavanda"/></svg>
+            </div>
 
-            <!-- Comentário 2 -->
-           <article class="comment-entry">
-                <span class="comment-author-badge">Lucas</span>
-                <h3>Que site incrível!</h3>
-                <p>Sara, que trabalho lindo você fez aqui! O design tá perfeito e o jeito que você escreve é super real e acolhedor. Sucesso na sua jornada, futura doutora! Já tô acompanhando. 🙌</p>
-            </article>
+            <div class="rodape__colunas">
+                <div class="rodape__marca">
+                    <a class="marca" href="#inicio" aria-label="Voltar ao início">
+                        <img class="marca__selo" src="favicon.png" width="44" height="44" alt="">
+                        <span class="marca__texto">
+                            <span class="marca__nome">MedLife</span>
+                            <span class="marca__por">por Estudante Sara</span>
+                        </span>
+                    </a>
+                    <p>O diário de uma estudante de Medicina: histórias, perrengues, café e tudo que aprendo pelo caminho.</p>
+                </div>
+                <nav aria-label="Seções do blog">
+                    <h2>Por aqui</h2>
+                    <ul>
+                        <li><a href="#sobre">Sobre mim</a></li>
+                        <li><a href="#blog">Histórias</a></li>
+                        <li><a href="#diario">Diário de bordo</a></li>
+                        <li><a href="#jornada">A jornada</a></li>
+                        <li><a href="#student-life">Além dos livros</a></li>
+                        <li><a href="#comentarios">Recados</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Caixa de ferramentas">
+                    <h2>Caixa de ferramentas</h2>
+                    <ul id="rodapeFerramentas">
+                        <li><a href="plannerstudy.html">Planejador de Estudos</a></li>
+                        <li><a href="tarefas.html">Gerenciador de Tarefas</a></li>
+                        <li><a href="boletim.html">Calculadora de Boletim</a></li>
+                        <li><a href="faltas.html">Controle de Faltas</a></li>
+                        <li><a href="leitura.html">Calculadora de Leitura</a></li>
+                        <li><a href="instrumentação.html">Jogo de Instrumentação Cirúrgica</a></li>
+                        <li><a href="mindtimeline.html">Reforma Psiquiátrica Brasileira</a></li>
+                    </ul>
+                </nav>
+            </div>
 
-            <!-- Comentário 3 -->
-            <article class="comment-entry">
-                <span class="comment-author-badge">Ana</span>
-                <h3>Me identifiquei demais!</h3>
-                <p>Tô no 5º semestre também e aparelho digestório tá sendo punk mesmo! Mas ler seus relatos me faz sentir menos sozinha nessa loucura. Obrigada por compartilhar, de verdade! 💪💜</p>
-            </article>
-
-        </div>
-    </div>
-</section>
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; <span id="year"></span> Estudante Sara. Todos os direitos reservados.</p>
+            <div class="rodape__base">
+                <p>&copy; <span id="year">2026</span> Estudante Sara. Todos os direitos reservados.</p>
+                <p>Feito com café, carinho e uma ajudinha da IA.</p>
+            </div>
         </div>
     </footer>
 
     <!-- Botão Voltar ao Topo -->
-    <button class="scroll-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
+    <button class="subir" type="button" id="voltarTopo" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <svg class="ico"><use href="#i-seta-cima"/></svg>
     </button>
 
+    <!-- ========================== SUMÁRIO (menu) ========================== -->
+    <dialog class="sumario" id="sumario" aria-label="Sumário do MedLife">
+        <div class="sumario__topo">
+            <span class="cap"><span>Sumário</span> MedLife</span>
+            <button class="botao-icone" type="button" data-fechar aria-label="Fechar menu"><svg class="ico"><use href="#i-fechar"/></svg></button>
+        </div>
+        <nav class="sumario__lista" aria-label="Capítulos do blog">
+            <a href="#sobre"><span>01</span>Sobre mim</a>
+            <a href="#blog"><span>02</span>Histórias</a>
+            <a href="#diario"><span>03</span>Diário de bordo</a>
+            <a href="#jornada"><span>04</span>A jornada</a>
+            <a href="#student-life"><span>05</span>Além dos livros</a>
+            <a href="#estudos"><span>06</span>Caixa de ferramentas</a>
+            <a href="#album" data-so-com-album hidden><span>✦</span>Álbum</a>
+            <a href="#comentarios"><span>07</span>Recados</a>
+        </nav>
+        <p class="sumario__rodape mao">senta aí, pega um café ☕</p>
+    </dialog>
+
+    <!-- ============================== BUSCA ============================== -->
+    <dialog class="busca" id="busca" aria-label="Buscar no MedLife">
+        <div class="busca__caixa">
+            <label class="busca__campo">
+                <svg class="ico"><use href="#i-busca"/></svg>
+                <span class="so-leitor">Buscar em todo o blog</span>
+                <input type="text" inputmode="search" enterkeyhint="search" id="buscaInput" placeholder="Buscar histórias, dias do diário, ferramentas…" autocomplete="off" aria-controls="buscaResultados">
+                <button class="busca__esc" type="button" data-fechar aria-label="Fechar busca">esc</button>
+            </label>
+            <div class="busca__resultados" id="buscaResultados" role="listbox" aria-label="Resultados"></div>
+            <p class="busca__dica"><kbd>↑</kbd><kbd>↓</kbd> navegar <kbd>enter</kbd> abrir <kbd>/</kbd> buscar de qualquer lugar</p>
+        </div>
+    </dialog>
+
+    <!-- ============================ MODO LEITURA ============================ -->
+    <dialog class="leitor" id="leitor" aria-labelledby="leitorTitulo">
+        <div class="leitor__progresso" id="leitorProgresso" aria-hidden="true"></div>
+        <div class="leitor__barra">
+            <button class="leitor__voltar" type="button" id="leitorFechar">
+                <svg class="ico"><use href="#i-seta-volta"/></svg>
+                <span>Voltar ao blog</span>
+            </button>
+            <span class="leitor__marca" aria-hidden="true">MedLife</span>
+            <button class="botao-icone" type="button" id="leitorCopiar" aria-label="Copiar link desta história" title="Copiar link">
+                <svg class="ico"><use href="#i-link"/></svg>
+            </button>
+        </div>
+        <article class="leitor__pagina" id="leitorPagina"></article>
+    </dialog>
+
+    <!-- ============================== FOTO ============================== -->
+    <dialog class="foto-ampliada" id="fotoAmpliada" aria-label="Foto ampliada">
+        <button class="botao-icone foto-ampliada__fechar" type="button" data-fechar aria-label="Fechar foto"><svg class="ico"><use href="#i-fechar"/></svg></button>
+        <button class="botao-icone foto-ampliada__nav foto-ampliada__nav--ant" type="button" id="fotoAnterior" aria-label="Foto anterior"><svg class="ico"><use href="#i-seta-volta"/></svg></button>
+        <figure>
+            <img id="fotoAmpliadaImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption id="fotoAmpliadaLegenda" class="mao"></figcaption>
+        </figure>
+        <button class="botao-icone foto-ampliada__nav foto-ampliada__nav--prox" type="button" id="fotoProxima" aria-label="Próxima foto"><svg class="ico"><use href="#i-seta"/></svg></button>
+    </dialog>
+
+    <div class="aviso-flutuante" id="avisoFlutuante" role="status" aria-live="polite"></div>
+
+    <script src="conteudo.js"></script>
     <script src="script.js"></script>
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-
-

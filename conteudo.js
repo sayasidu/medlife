@@ -1,0 +1,355 @@
+/* ==========================================================================
+   MEDLIFE · CONTEÚDO
+   --------------------------------------------------------------------------
+   Sarinha, este é o ÚNICO arquivo que você precisa abrir para atualizar o blog.
+   Nada de mexer em HTML ou CSS: é só copiar um bloco, colar e trocar o texto.
+
+   COMO FAZER
+   • Novo post ............ copie um bloco de "posts" e cole NO TOPO da lista.
+   • Novo dia no diário ... copie um bloco de "diario" (a ordem não importa,
+                            o site organiza pela data).
+   • Nova foto ............ salve a imagem na pasta "fotos/" e acrescente uma
+                            linha em "album".
+   • Novo recado .......... depois de aprovar o que chegou pelo formulário,
+                            acrescente uma linha em "recados".
+   • Mudou de semestre .... troque "semestreAtual" logo abaixo.
+
+   REGRAS RÁPIDAS
+   • Datas sempre no formato "AAAA-MM-DD" (ex.: "2026-12-12").
+   • Cada item termina com vírgula.
+   • Texto com aspas duplas dentro? Use aspas simples por fora: 'ela disse "oi"'.
+   ========================================================================== */
+
+window.MEDLIFE = {
+
+  /* ---------- QUEM ESCREVE ------------------------------------------------ */
+  perfil: {
+    nome: "Sara",
+    inicioMedicina: "2023-08-04",   // o dia da aprovação — alimenta o contador "dias de Medicina"
+    semestreAtual: 7,               // ← troque aqui quando virar o semestre
+    totalSemestres: 12
+  },
+
+  /* ---------- RETRATO DA CAPA ---------------------------------------------
+     poster ... imagem parada (aparece antes do play)
+     video .... opcional: caminho de um .mp4 na pasta "midia/" (ex.: "midia/sara.mp4").
+                Se preencher, o avatar acena sozinho, sem depender do Canva.
+     canva .... o vídeo do Canva que abre quando alguém dá play                */
+  avatar: {
+    poster: "midia/sara-avatar.jpg",
+    posterWebp: "midia/sara-avatar.webp",
+    video: "",
+    canva: "https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?embed",
+    canvaLink: "https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?utm_content=DAG28MSMbDM&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+  },
+
+  /* ---------- HISTÓRIAS (POSTS) -------------------------------------------
+     O primeiro da lista vira a capa da seção.
+     Dentro de "conteudo", cada linha entre aspas é um parágrafo. Também valem:
+       { subtitulo: "Um título no meio do texto" }
+       { citacao: "Uma frase em destaque" }
+       { foto: "fotos/arquivo.jpg", legenda: "Legenda da foto" }
+     Opcional em cada post:  capa: "fotos/arquivo.jpg"                        */
+  posts: [
+    {
+      id: "post-ia-medicina",
+      selo: "Reflexão",
+      titulo: "IA nos estudos: vilã ou aliada?",
+      data: "2025-10-26",
+      categoria: "Tecnologia",
+      conteudo: [
+        "Gente, preciso falar sobre isso: inteligência artificial.",
+        "Desde que o boom da IA começou (lá por 2021, lembra?), ela virou parte do dia a dia de todo mundo. ChatGPT, Gemini, Claude... cada um com seu jeitinho, mas todos querendo facilitar nossa vida. E olha, eu confesso: sou team IA sim!",
+        "Quando penso na minha jornada até passar em Medicina, me dá até um frio na barriga. Foram meses de cursinho, simulados todo fim de semana, noites sem dormir e aquele peso de sentir que você não tá dando conta. Se a IA já existisse naquela época do jeito que existe hoje? Nossa, teria me poupado MUITA crise existencial (e muito café).",
+        "E quando você entra na faculdade, vem o ciclo básico — dois anos intensos de 'meu Deus, onde eu me meti?'. Foi aí que a IA entrou na minha rotina de vez. E olha, tem gente que torce o nariz, acha que usar IA é 'colar'. Tipo, sério?",
+        "A gente tá no século XXI! A tecnologia tá aí pra ser usada. Ou você aprende a aproveitar as ferramentas disponíveis ou fica pra trás — é simples assim.",
+        "A IA não faz o trabalho por mim. Ela me ajuda a entender o que tá difícil, organizar o caos da semana, revisar matéria de forma mais inteligente. É tipo ter um professor particular 24h por dia que não perde a paciência quando você pergunta pela décima vez.",
+        "Tem gente que fala: 'ah, mas isso vai deixar todo mundo burro'. Não, gente! Vai deixar todo mundo mais EFICIENTE. A diferença é como você usa.",
+        "O desafio agora é integrar essa tecnologia ao ensino de forma inteligente. Porque ela veio pra ficar, querendo ou não. E se pode facilitar tanto a vida do estudante quanto a do professor, por que resistir?",
+        "No meu caso, a IA já é parte da rotina: me ajuda a planejar o dia, revisar matérias, criar resumos, até me organizar emocionalmente quando tá tudo caótico.",
+        "Resumindo: usar IA não é preguiça, é estratégia. É aproveitar o que a tecnologia tem de melhor pra crescer mais rápido.",
+        "E você, já usa IA nos estudos? Conta aqui nos comentários! Quero saber se você é team IA ou ainda tá na dúvida. Vamos trocar uma ideia? 💙"
+      ],
+      assinatura: "Com carinho, Sara 💜",
+      cta: "E aí, você usa IA? Me conta aqui!"
+    },
+    {
+      id: "post-segundo-mes",
+      selo: "Relato",
+      titulo: "Semana que testou minha sanidade",
+      data: "2025-10-11",
+      categoria: "Rotina",
+      conteudo: [
+        "Eu podia começar esse post dizendo que foi tudo lindo, que dormi minhas 8 horas, comi bem, estudei com calma... mas seria mentira. A segunda semana de outubro foi CAÓTICA.",
+        "Segunda-feira já começou pesada: prova de Técnica Cirúrgica. Gente, eu revisei traumas antigos nessa prova (risos nervosos). Mas sabe o que foi? Estudei o suficiente pra não sair chorando de lá. E, olha, foi melhor do que eu esperava!",
+        "Terça? Tutoria. Esse semestre resolveu nos colocar à prova TODO DIA. É abertura de caso, fechamento, leitura 'aprofundada' (que a gente sabe que é só um modo bonito de falar 'lê isso tudo aqui'). Tamo no módulo de Aparelho Digestório e... complicado, viu?",
+        "Conversando com os amigos, a maioria disse que não curtiu. Eu ainda tô em dúvida se gostei ou não, mas concordo: tá sendo punk. Não pelo conteúdo em si, mas pela quantidade de coisa acontecendo AO MESMO TEMPO.",
+        "A semana passou voando (ou arrastando, dependendo da hora). Quinta chegou com mais uma prova: Habilidades de Clínica Médica. Essa eu PRECISAVA ir bem. E fui... razoável. Perdi 0,5 por falta de atenção (ai, meu coração). Mas passei, gente! E no final das contas, é isso que importa.",
+        "Pra fechar a semana: PICTória de hanseníase e tutoria de síndrome dispéptica. Foi café, desespero controlado e muita, MUITA organização mental.",
+        "Resumo da semana: caótica, cansativa, mas SOBREVIVI. E no final, isso já é uma vitória. 💪"
+      ],
+      assinatura: "Com carinho, Sara 💜",
+      cta: "Já passou por uma semana assim? Me conta!"
+    },
+    {
+      id: "post-inicio-sonho",
+      selo: "Memória",
+      titulo: "Como tudo começou — agosto de 2023",
+      data: "2025-10-05",
+      categoria: "Jornada",
+      conteudo: [
+        "Dia 4 de agosto de 2023. Esse foi o dia que mudou tudo: EU PASSEI EM MEDICINA! 🎉",
+        "Olha, não foi fácil chegar até aqui. Teve cursinho, simulado, crise existencial às 2h da manhã, aquela voz na cabeça dizendo 'você não vai conseguir'. Sempre tive a sensação de que eu era a 'menos inteligente' da família, sabe? Tipo, todo mundo brilhante e eu ali, tentando acompanhar.",
+        "Mas adivinha? EU CONSEGUI. E consegui por mim mesma, com meu esforço, meu suor (e muito café). Claro que minha família foi essencial — sem eles, não sei se teria aguentado a pressão.",
+        "Tem gente que achou estranho eu querer fazer uma segunda graduação. 'Ah, você já tem uma formação, pra quê outra?' Mas gente, EU QUERIA MEDICINA. Não foi decisão de última hora, foi um sonho que eu lutei pra conquistar. E valeu CADA segundo.",
+        "E sabe o melhor? Descobri que passei no dia do aniversário do meu pai. Foi tipo um presente duplo: pra mim e pra ele. ❤️",
+        "Esses primeiros dois anos passaram voando — intensos, desafiadores, insanos, mas incríveis. No meio dessa loucura toda, conheci um grupo de amigos que virou minha família aqui. A gente se apelidou de 'Greys Anatomy' (com todo o drama que o nome sugere). Hoje, eles são parte essencial da minha história.",
+        "Esse é meu primeiro post nesse espaço. Tô me adaptando ainda, mas a ideia é compartilhar tudo com vocês — os altos, os baixos, os surtos, as vitórias. Espero que você embarque nessa jornada comigo! 💜"
+      ],
+      assinatura: "Com carinho, Sara 💜",
+      cta: "E você, como foi sua jornada até aqui? Conta pra mim!"
+    }
+  ],
+
+  /* ---------- DIÁRIO DE BORDO ---------------------------------------------
+     Opcional em cada dia:
+       post: "id-de-um-post"   → mostra o link "Ler o relato completo"
+       fotos: ["fotos/a.jpg"]  → mostra as fotos do dia                        */
+  diario: [
+    {
+      data: "2025-10-10",
+      titulo: "Semana de guerra: eu venci.",
+      texto: "Tirei o jaleco da guerra e sobrevivi a mais uma semana caótica — duas provas, uma de habilidades cirúrgicas e outra de clínica médica. Foi suor, café e um leve toque de desespero, mas venci.",
+      post: "post-segundo-mes"
+    },
+    {
+      data: "2025-10-06",
+      titulo: "TPP - Tensão Pré Prova",
+      texto: "Clima tenso entre os brothers. UBS com paciente psiquiátrico, prova de Técnica Cirúrgica, e eu fingindo estabilidade emocional pra não perder a sanidade e o respeito dos preceptores."
+    },
+    {
+      data: "2025-10-05",
+      titulo: "Estudismo",
+      texto: "Dupla do dia: café e desespero — combinação clássica para quem tem prova de Técnica Cirúrgica e nenhuma vontade de encarar o bisturi dos livros. Conclusão científica: produzi um site, zero neurônios úteis. Diagnóstico final? Inutilidade aguda em tom maior."
+    },
+    {
+      data: "2025-09-29",
+      titulo: "Manhã no laboratório de habilidades",
+      texto: "Dupla com meu amigo Tygas (nome fictício) na aula de Técnica Cirúrgica. Treinamos sutura Donatti e simples — primeira do semestre (a minha não vale). Mãos trêmulas, mas coordenação vindo aí."
+    },
+    {
+      data: "2025-09-25",
+      titulo: "Último dia de Clínica Médica Geral",
+      texto: "Último dia de Clínica Médica na Clínica Integrada. Dois atendimentos, muita troca e boas risadas com meu amigo Matthew (nome artístico, claro)."
+    },
+    {
+      data: "2025-09-22",
+      titulo: "UBS Time + Descanso",
+      texto: "UBS Quilombo, dois pacientes incríveis e uma tarde mergulhada na tutoria de terça. Medicina me cansa, mas me preenche."
+    }
+  ],
+
+  /* ---------- A JORNADA, CAPÍTULO POR CAPÍTULO ----------------------------
+     Cada capítulo aceita: texto (parágrafos), citacao, modulos e links.
+     "semestres: [8]" liga o capítulo às bolinhas da trilha de 12 semestres.
+     "emEscrita: true" mostra o bilhete "este capítulo ainda está sendo escrito".
+     "atual: true" marca o capítulo de agora.                                  */
+  capitulos: [
+    {
+      id: "prologo",
+      rotulo: "Prólogo",
+      periodo: "Antes de 2023",
+      titulo: "Antes do jaleco",
+      texto: [
+        "Antes de qualquer estetoscópio, teve cursinho, simulado e crise existencial às 2h da manhã. E teve também a coragem de encarar uma segunda graduação, mesmo com gente achando estranho."
+      ],
+      citacao: {
+        texto: "Não foi decisão de última hora, foi um sonho que eu lutei pra conquistar. E valeu CADA segundo.",
+        post: "post-inicio-sonho"
+      }
+    },
+    {
+      id: "aprovacao",
+      rotulo: "A aprovação",
+      periodo: "4 de agosto de 2023",
+      titulo: "O dia que mudou tudo",
+      texto: [
+        "O resultado saiu justamente no dia do aniversário do meu pai. Presente duplo: pra mim e pra ele."
+      ],
+      citacao: {
+        texto: "Dia 4 de agosto de 2023. Esse foi o dia que mudou tudo: EU PASSEI EM MEDICINA!",
+        post: "post-inicio-sonho"
+      }
+    },
+    {
+      id: "ciclo-basico",
+      rotulo: "1º ao 4º semestre",
+      periodo: "2023.2 — 2025.1",
+      semestres: [1, 2, 3, 4],
+      titulo: "Ciclo básico",
+      texto: [
+        "Dois anos intensos de “meu Deus, onde eu me meti?”. Foi também quando a IA entrou de vez na rotina de estudos e quando conheci o grupo de amigos que virou família — a gente se apelidou de “Greys Anatomy”, com todo o drama que o nome sugere."
+      ],
+      citacao: {
+        texto: "Esses primeiros dois anos passaram voando — intensos, desafiadores, insanos, mas incríveis.",
+        post: "post-inicio-sonho"
+      }
+    },
+    {
+      id: "semestre-5",
+      rotulo: "5º semestre",
+      periodo: "2025.2",
+      semestres: [5],
+      titulo: "Meu 5º semestre",
+      texto: [
+        "Deixa eu te contar como foi esse semestre — os módulos, os desafios e aquele mix de emoções que só quem vive sabe."
+      ],
+      modulos: [
+        {
+          quando: "Semanas 1-3",
+          titulo: "Fisiologia da Dor",
+          texto: "Revisão de anatomia, fisiologia básica e organização dos materiais principais sobre a dor - módulo tranquilo"
+        },
+        {
+          quando: "Semanas 3-6",
+          titulo: "Módulo 2 - Clínica do Aparelho Digestório",
+          texto: "Tutoria: discussão de casos clínicos do Aparelho Digestório, risadas entre lágrimas, e aquele desespero coletivo que, milagrosamente, acaba dando certo (Assim espero)."
+        },
+        {
+          quando: "Semanas 6-8",
+          titulo: "Módulo 3 - Bases Clínica da Infectologia",
+          texto: "Desfile de bactérias, vírus e desesperos. Casos clínicos temperados com esperança ilusória, surtos ocasionais (mentais e infecciosos) e, surpreendentemente, bons resultados no final — milagre ou resistência cruzada, ninguém sabe."
+        },
+        {
+          quando: "Semanas 9-10",
+          titulo: "Avaliação & Reflexão",
+          texto: "Provas práticas, portfólios reflexivos e planejamento para o próximo ciclo e choros de alívio ou de desespero."
+        }
+      ],
+      links: [
+        { rotulo: "Ler “Semana que testou minha sanidade”", post: "post-segundo-mes" },
+        { rotulo: "Ver o diário desse semestre", href: "#diario" }
+      ]
+    },
+    {
+      id: "semestre-6",
+      rotulo: "6º semestre",
+      periodo: "2026.1",
+      semestres: [6],
+      titulo: "Saúde mental em pauta",
+      texto: [
+        "Teve Saúde Mental e Políticas Públicas no caminho. O estudo rendeu até uma linha do tempo da Reforma Psiquiátrica Brasileira — e, no meio do semestre, nasceu a calculadora de leitura."
+      ],
+      links: [
+        { rotulo: "Abrir a linha do tempo da Reforma Psiquiátrica", href: "mindtimeline.html" },
+        { rotulo: "Abrir a calculadora de leitura", href: "leitura.html" }
+      ],
+      emEscrita: true
+    },
+    {
+      id: "semestre-7",
+      rotulo: "7º semestre",
+      periodo: "2026.2",
+      semestres: [7],
+      titulo: "Capítulo em andamento",
+      texto: [
+        "É o capítulo de agora. As histórias ainda estão sendo vividas — e o jogo de instrumentação cirúrgica ganhou versão nova no meio do caminho."
+      ],
+      links: [
+        { rotulo: "Jogar a instrumentação cirúrgica", href: "instrumentação.html" }
+      ],
+      emEscrita: true,
+      atual: true
+    }
+  ],
+
+  /* ---------- CAIXA DE FERRAMENTAS ---------------------------------------- */
+  ferramentas: [
+    {
+      nome: "Planejador de Estudos",
+      tipo: "Rotina",
+      descricao: "Organize seus estudos e acompanhe seu desempenho acadêmico.",
+      chamada: "Acessar meu planner",
+      href: "plannerstudy.html",
+      icone: "planner",
+      destaque: true
+    },
+    {
+      nome: "Gerenciador de Tarefas",
+      tipo: "Organização",
+      descricao: "Organize seu dia, acompanhe seu progresso e faça reflexões diárias sobre sua jornada acadêmica. Ferramenta interativa completa!",
+      chamada: "Acessar minhas tarefas",
+      href: "tarefas.html",
+      icone: "tarefas"
+    },
+    {
+      nome: "Calculadora de Boletim",
+      tipo: "Notas",
+      descricao: "Organize suas notas e acompanhe seu desempenho acadêmico.",
+      chamada: "Acessar meu boletim",
+      href: "boletim.html",
+      icone: "boletim"
+    },
+    {
+      nome: "Controle de Faltas",
+      tipo: "Frequência",
+      descricao: "Gerencie suas faltas acadêmicas de forma inteligente e moderna.",
+      chamada: "Conferir minhas faltas",
+      href: "faltas.html",
+      icone: "faltas"
+    },
+    {
+      nome: "Calculadora de Leitura",
+      tipo: "Leitura",
+      descricao: "Calibre uma vez. Depois é só ir atualizando a página atual.",
+      chamada: "Calcular minha leitura",
+      href: "leitura.html",
+      icone: "leitura"
+    },
+    {
+      nome: "Jogo de Instrumentação Cirúrgica",
+      tipo: "Jogo",
+      descricao: "Aprenda de forma interativa os principais instrumentos cirúrgicos e suas funções. Teste seu conhecimento!",
+      chamada: "Jogar agora",
+      href: "instrumentação.html",
+      icone: "jogo",
+      noturno: true
+    },
+    {
+      nome: "Reforma Psiquiátrica Brasileira",
+      tipo: "Linha do tempo",
+      descricao: "Os marcos históricos que transformaram a saúde mental no Brasil — da lógica manicomial ao cuidado territorial.",
+      chamada: "Percorrer a linha do tempo",
+      href: "mindtimeline.html",
+      icone: "linha"
+    }
+  ],
+
+  /* ---------- ÁLBUM --------------------------------------------------------
+     A seção "Álbum" só aparece no site quando houver pelo menos uma foto aqui.
+     Exemplo:
+       { foto: "fotos/jaleco.jpg", legenda: "Primeiro dia de jaleco", data: "2023-08-21" },
+     Dica: fotos com até ~1600px de largura deixam o site leve.               */
+  album: [
+  ],
+
+  /* ---------- MURAL DE RECADOS (comentários aprovados) -------------------- */
+  recados: [
+    {
+      autor: "Sara",
+      autora: true,
+      titulo: "Oi, bem-vindo(a)! ✨",
+      texto: "Esse espacinho aqui é nosso! Pode deixar sua mensagem, contar como tá sendo sua jornada, desabafar, celebrar ou só dizer um \"oi\" mesmo. Quero muito saber o que você tem a dizer! Vamos conversar? 💙"
+    },
+    {
+      autor: "Lucas",
+      titulo: "Que site incrível!",
+      texto: "Sara, que trabalho lindo você fez aqui! O design tá perfeito e o jeito que você escreve é super real e acolhedor. Sucesso na sua jornada, futura doutora! Já tô acompanhando. 🙌"
+    },
+    {
+      autor: "Ana",
+      titulo: "Me identifiquei demais!",
+      texto: "Tô no 5º semestre também e aparelho digestório tá sendo punk mesmo! Mas ler seus relatos me faz sentir menos sozinha nessa loucura. Obrigada por compartilhar, de verdade! 💪💜"
+    }
+  ]
+};

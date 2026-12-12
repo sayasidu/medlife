@@ -792,7 +792,7 @@
         /* Botão Modo Escuro */
         .dark-mode-toggle {
             position: fixed;
-            top: 20px;
+            top: calc(20px + var(--medlife-faixa, 0px));
             right: 20px;
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
@@ -1006,7 +1006,7 @@
                 flex-direction: column;
             }
             .dark-mode-toggle {
-                top: 10px;
+                top: calc(10px + var(--medlife-faixa, 0px));
                 right: 10px;
                 padding: 8px 15px;
                 font-size: 0.9rem;
@@ -1029,7 +1029,7 @@
     </button>
 
     <div class="container">
-        <a href="#" class="back-link">← Voltar</a>
+        <a href="index.html#estudos" class="back-link">← Voltar ao Blog</a>
 
         <div class="header">
             <h1>📊 Calculadora de Boletim</h1>
@@ -2640,5 +2640,6 @@
             resultadoDiv.innerHTML += `<br><br><span style="font-size: 0.85rem;">${msgMinima}</span>`;
         }
     </script>
+    <script src="medlife-nav.js" defer></script>
 </body>
 </html>

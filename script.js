@@ -1,655 +1,1184 @@
-// ===== SISTEMA DE POSTS DO BLOG =====
+/* ==========================================================================
+   MEDLIFE · interações
+   O conteúdo (posts, diário, capítulos, ferramentas, recados) mora em
+   conteudo.js. Este arquivo só monta a página e cuida dos comportamentos.
+   ========================================================================== */
+(function () {
+  'use strict';
 
-const blogPosts = [
-    {
-        id: "post-ia-medicina",
-        badge: "💭 Reflexão",
-        titulo: "IA nos estudos: vilã ou aliada?",
-        data: "26 de outubro de 2025",
-        categoria: "Tecnologia",
-        conteudo: [
-            "Gente, preciso falar sobre isso: inteligência artificial.",
-            "Desde que o boom da IA começou (lá por 2021, lembra?), ela virou parte do dia a dia de todo mundo. ChatGPT, Gemini, Claude... cada um com seu jeitinho, mas todos querendo facilitar nossa vida. E olha, eu confesso: sou team IA sim!",
-            "Quando penso na minha jornada até passar em Medicina, me dá até um frio na barriga. Foram meses de cursinho, simulados todo fim de semana, noites sem dormir e aquele peso de sentir que você não tá dando conta. Se a IA já existisse naquela época do jeito que existe hoje? Nossa, teria me poupado MUITA crise existencial (e muito café).",
-            "E quando você entra na faculdade, vem o ciclo básico — dois anos intensos de 'meu Deus, onde eu me meti?'. Foi aí que a IA entrou na minha rotina de vez. E olha, tem gente que torce o nariz, acha que usar IA é 'colar'. Tipo, sério?",
-            "A gente tá no século XXI! A tecnologia tá aí pra ser usada. Ou você aprende a aproveitar as ferramentas disponíveis ou fica pra trás — é simples assim.",
-            "A IA não faz o trabalho por mim. Ela me ajuda a entender o que tá difícil, organizar o caos da semana, revisar matéria de forma mais inteligente. É tipo ter um professor particular 24h por dia que não perde a paciência quando você pergunta pela décima vez.",
-            "Tem gente que fala: 'ah, mas isso vai deixar todo mundo burro'. Não, gente! Vai deixar todo mundo mais EFICIENTE. A diferença é como você usa.",
-            "O desafio agora é integrar essa tecnologia ao ensino de forma inteligente. Porque ela veio pra ficar, querendo ou não. E se pode facilitar tanto a vida do estudante quanto a do professor, por que resistir?",
-            "No meu caso, a IA já é parte da rotina: me ajuda a planejar o dia, revisar matérias, criar resumos, até me organizar emocionalmente quando tá tudo caótico.",
-            "Resumindo: usar IA não é preguiça, é estratégia. É aproveitar o que a tecnologia tem de melhor pra crescer mais rápido.",
-            "E você, já usa IA nos estudos? Conta aqui nos comentários! Quero saber se você é team IA ou ainda tá na dúvida. Vamos trocar uma ideia? 💙"
-        ],
-        assinatura: "Com carinho, Sara 💜",
-        cta: "E aí, você usa IA? Me conta aqui!",
-        ctaLink: "#comentarios"
-    },
-    {
-        id: "post-segundo-mes",
-        badge: "📖 Relato",
-        titulo: "Semana que testou minha sanidade",
-        data: "11 de outubro de 2025",
-        categoria: "Rotina",
-        conteudo: [
-            "Eu podia começar esse post dizendo que foi tudo lindo, que dormi minhas 8 horas, comi bem, estudei com calma... mas seria mentira. A segunda semana de outubro foi CAÓTICA.",
-            "Segunda-feira já começou pesada: prova de Técnica Cirúrgica. Gente, eu revisei traumas antigos nessa prova (risos nervosos). Mas sabe o que foi? Estudei o suficiente pra não sair chorando de lá. E, olha, foi melhor do que eu esperava!",
-            "Terça? Tutoria. Esse semestre resolveu nos colocar à prova TODO DIA. É abertura de caso, fechamento, leitura 'aprofundada' (que a gente sabe que é só um modo bonito de falar 'lê isso tudo aqui'). Tamo no módulo de Aparelho Digestório e... complicado, viu?",
-            "Conversando com os amigos, a maioria disse que não curtiu. Eu ainda tô em dúvida se gostei ou não, mas concordo: tá sendo punk. Não pelo conteúdo em si, mas pela quantidade de coisa acontecendo AO MESMO TEMPO.",
-            "A semana passou voando (ou arrastando, dependendo da hora). Quinta chegou com mais uma prova: Habilidades de Clínica Médica. Essa eu PRECISAVA ir bem. E fui... razoável. Perdi 0,5 por falta de atenção (ai, meu coração). Mas passei, gente! E no final das contas, é isso que importa.",
-            "Pra fechar a semana: PICTória de hanseníase e tutoria de síndrome dispéptica. Foi café, desespero controlado e muita, MUITA organização mental.",
-            "Resumo da semana: caótica, cansativa, mas SOBREVIVI. E no final, isso já é uma vitória. 💪"
-        ],
-        assinatura: "Com carinho, Sara 💜",
-        cta: "Já passou por uma semana assim? Me conta!",
-        ctaLink: "#comentarios"
-    },
-    {
-        id: "post-inicio-sonho",
-        badge: "✨ Memória",
-        titulo: "Como tudo começou — agosto de 2023",
-        data: "5 de outubro de 2025",
-        categoria: "Jornada",
-        conteudo: [
-            "Dia 4 de agosto de 2023. Esse foi o dia que mudou tudo: EU PASSEI EM MEDICINA! 🎉",
-            "Olha, não foi fácil chegar até aqui. Teve cursinho, simulado, crise existencial às 2h da manhã, aquela voz na cabeça dizendo 'você não vai conseguir'. Sempre tive a sensação de que eu era a 'menos inteligente' da família, sabe? Tipo, todo mundo brilhante e eu ali, tentando acompanhar.",
-            "Mas adivinha? EU CONSEGUI. E consegui por mim mesma, com meu esforço, meu suor (e muito café). Claro que minha família foi essencial — sem eles, não sei se teria aguentado a pressão.",
-            "Tem gente que achou estranho eu querer fazer uma segunda graduação. 'Ah, você já tem uma formação, pra quê outra?' Mas gente, EU QUERIA MEDICINA. Não foi decisão de última hora, foi um sonho que eu lutei pra conquistar. E valeu CADA segundo.",
-            "E sabe o melhor? Descobri que passei no dia do aniversário do meu pai. Foi tipo um presente duplo: pra mim e pra ele. ❤️",
-            "Esses primeiros dois anos passaram voando — intensos, desafiadores, insanos, mas incríveis. No meio dessa loucura toda, conheci um grupo de amigos que virou minha família aqui. A gente se apelidou de 'Greys Anatomy' (com todo o drama que o nome sugere). Hoje, eles são parte essencial da minha história.",
-            "Esse é meu primeiro post nesse espaço. Tô me adaptando ainda, mas a ideia é compartilhar tudo com vocês — os altos, os baixos, os surtos, as vitórias. Espero que você embarque nessa jornada comigo! 💜"
-        ],
-        assinatura: "Com carinho, Sara 💜",
-        cta: "E você, como foi sua jornada até aqui? Conta pra mim!",
-        ctaLink: "#comentarios"
+  var D = window.MEDLIFE || {};
+  var perfil = D.perfil || {};
+  var raiz = document.documentElement;
+  var movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------ utilitários ------------------------------ */
+  function $(seletor, base) { return (base || document).querySelector(seletor); }
+  function $$(seletor, base) { return Array.prototype.slice.call((base || document).querySelectorAll(seletor)); }
+
+  function esc(texto) {
+    return String(texto == null ? '' : texto).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // minúsculas e sem acento, mantendo o mesmo comprimento do texto original
+  function norm(texto) {
+    return String(texto == null ? '' : texto).split('').map(function (ch) {
+      var base = ch.normalize('NFD').charAt(0).toLowerCase();
+      return base.length === 1 ? base : ch;
+    }).join('');
+  }
+
+  function textoPuro(html) {
+    var caixa = document.createElement('div');
+    caixa.innerHTML = html;
+    return caixa.textContent || '';
+  }
+
+  function cortar(texto, limite) {
+    if (texto.length <= limite) return texto;
+    var pedaco = texto.slice(0, limite);
+    var fim = pedaco.lastIndexOf(' ');
+    return pedaco.slice(0, fim > 60 ? fim : limite).replace(/[\s,;:—–-]+$/, '') + '…';
+  }
+
+  function icone(id, classe) {
+    return '<svg class="ico' + (classe ? ' ' + classe : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+  }
+
+  function dataDe(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    return new Date(p[0] || 1970, (p[1] || 1) - 1, p[2] || 1);
+  }
+  function formato(opcoes) {
+    var f = new Intl.DateTimeFormat('pt-BR', opcoes);
+    return function (iso) { return f.format(dataDe(iso)); };
+  }
+  var dataLonga = formato({ day: 'numeric', month: 'long', year: 'numeric' });
+  var nomeMes = formato({ month: 'long' });
+  var mesAno = formato({ month: 'long', year: 'numeric' });
+  var diaSemana = formato({ weekday: 'long' });
+
+  var TONS = ['lav', 'rosa', 'salvia', 'mel'];
+  var ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
+  function doisDigitos(n) { return n < 10 ? '0' + n : String(n); }
+
+  var avisoEl = $('#avisoFlutuante');
+  var avisoTimer;
+  function avisar(texto) {
+    if (!avisoEl) return;
+    avisoEl.textContent = texto;
+    avisoEl.classList.add('visivel');
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(function () { avisoEl.classList.remove('visivel'); }, 2800);
+  }
+
+  function copiar(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texto);
     }
-];
+    return new Promise(function (ok, erro) {
+      var campo = document.createElement('textarea');
+      campo.value = texto;
+      campo.setAttribute('readonly', '');
+      campo.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      (document.querySelector('dialog[open]') || document.body).appendChild(campo);
+      campo.select();
+      try { document.execCommand('copy') ? ok() : erro(); } catch (e) { erro(e); }
+      campo.remove();
+    });
+  }
 
-// Função para renderizar os posts
-function renderBlogPosts() {
-    const blogLayout = document.querySelector('.blog-layout');
-    
-    if (!blogLayout) {
-        return;
-    }
+  /* -------------------------------- janelas -------------------------------- */
+  function abrirJanela(janela) {
+    if (!janela || janela.open) return;
+    if (typeof janela.showModal === 'function') janela.showModal();
+    else janela.setAttribute('open', '');
+    raiz.classList.add('com-dialogo');
+  }
+  function fecharJanela(janela) {
+    if (!janela || !janela.open) return;
+    if (typeof janela.close === 'function') janela.close();
+    else janela.removeAttribute('open');
+    if (!document.querySelector('dialog[open]')) raiz.classList.remove('com-dialogo');
+  }
+  $$('dialog').forEach(function (janela) {
+    janela.addEventListener('close', function () {
+      if (!document.querySelector('dialog[open]')) raiz.classList.remove('com-dialogo');
+    });
+  });
 
-    const sidebar = blogLayout.querySelector('.blog-sidebar');
-    
-    // Limpar posts antigos (manter apenas a sidebar)
-    const existingPosts = blogLayout.querySelectorAll('.blog-featured');
-    const existingOldPosts = blogLayout.querySelectorAll('.old-posts-section');
-    existingPosts.forEach(post => post.remove());
-    existingOldPosts.forEach(section => section.remove());
+  /* ---------------------------------- tema ---------------------------------- */
+  var botaoTema = $('#alternarTema');
+  function temaAtual() { return raiz.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function aplicarTema(tema, salvar) {
+    raiz.setAttribute('data-theme', tema);
+    if (botaoTema) botaoTema.setAttribute('aria-pressed', String(tema === 'dark'));
+    if (salvar) { try { localStorage.setItem('theme', tema); } catch (e) { /* navegação privada */ } }
+  }
+  aplicarTema(temaAtual(), false);
+  if (botaoTema) {
+    botaoTema.addEventListener('click', function () {
+      aplicarTema(temaAtual() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
 
-    // Renderizar POST MAIS RECENTE em destaque (primeiro do array)
-    if (blogPosts.length > 0) {
-        const post = blogPosts[0];
-        
-        const article = document.createElement('article');
-        article.className = 'blog-featured';
-        article.id = post.id;
+  /* ---------------------------- capa: saudação ---------------------------- */
+  (function () {
+    var el = $('#saudacao');
+    if (!el) return;
+    var h = new Date().getHours();
+    var oi = h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    el.textContent = oi + '! Bem-vindo(a) ao meu cantinho';
+  })();
 
-        const paragrafos = post.conteudo.map(p => `<p>${p}</p>`).join('');
+  /* ---------------------------- capa: retrato ---------------------------- */
+  (function () {
+    var av = D.avatar || {};
+    var moldura = $('#retratoMoldura');
+    var play = $('#retratoPlay');
+    var linkCanva = $('#retratoCanva');
+    if (!moldura) return;
+    if (linkCanva && av.canvaLink) linkCanva.href = av.canvaLink;
+    if (linkCanva && !av.canvaLink && !av.canva) linkCanva.hidden = true;
 
-        article.innerHTML = `
-            <span class="badge">${post.badge}</span>
-            <h3>${post.titulo}</h3>
-            <div class="post-meta">
-                <span>Publicado em ${post.data}</span>
-                <span class="divider">•</span>
-                <span class="tag">${post.categoria}</span>
-            </div>
-            ${paragrafos}
-            <p class="signature">${post.assinatura}</p>
-            <p class="post-cta">${post.cta} <a href="${post.ctaLink}">Deixa um comentário aqui</a>.</p>
-        `;
-
-        // Inserir antes da sidebar
-        if (sidebar) {
-            blogLayout.insertBefore(article, sidebar);
-        } else {
-            blogLayout.appendChild(article);
-        }
-    }
-
-    // Renderizar POSTS ANTIGOS (do segundo em diante)
-    if (blogPosts.length > 1) {
-        const oldPostsSection = document.createElement('div');
-        oldPostsSection.className = 'old-posts-section';
-        
-        let oldPostsHTML = '<h3 class="old-posts-title">Posts Anteriores</h3><div class="old-posts-grid">';
-        
-        blogPosts.slice(1).forEach((post) => {
-            oldPostsHTML += `
-                <article class="old-post-card">
-                    <span class="badge-small">${post.categoria}</span>
-                    <h4>${post.titulo}</h4>
-                    <p class="old-post-date">${post.data}</p>
-                    <p class="old-post-preview">${post.conteudo[0].substring(0, 120)}...</p>
-                    <button class="read-more" onclick="openPostModal('${post.id}')">Ler post completo →</button>
-                </article>
-            `;
-        });
-        
-        oldPostsHTML += '</div>';
-        oldPostsSection.innerHTML = oldPostsHTML;
-        
-        // Inserir antes da sidebar
-        if (sidebar) {
-            blogLayout.insertBefore(oldPostsSection, sidebar);
-        } else {
-            blogLayout.appendChild(oldPostsSection);
-        }
-    }
-
-    // Atualizar sidebar
-    updateSidebar();
-}
-
-// Função para abrir modal com post completo
-function openPostModal(postId) {
-    const post = blogPosts.find(p => p.id === postId);
-    if (!post) return;
-    
-    const paragrafos = post.conteudo.map(p => `<p>${p}</p>`).join('');
-    
-    const modalHTML = `
-        <div class="modal-overlay" id="postModal" onclick="closePostModal(event)">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="modal-close" onclick="closePostModal()">&times;</button>
-                <article class="modal-post">
-                    <span class="badge">${post.badge}</span>
-                    <h2>${post.titulo}</h2>
-                    <div class="post-meta">
-                        <span>Publicado em ${post.data}</span>
-                        <span class="divider">•</span>
-                        <span class="tag">${post.categoria}</span>
-                    </div>
-                    ${paragrafos}
-                    <p class="signature">${post.assinatura}</p>
-                    <p class="post-cta">${post.cta} <a href="${post.ctaLink}" onclick="closePostModal()">Deixa um comentário aqui</a>.</p>
-                </article>
-            </div>
-        </div>
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
-    document.body.style.overflow = 'hidden';
-}
-
-// Função para fechar modal
-function closePostModal(event) {
-    if (event && event.target.classList.contains('modal-content')) return;
-    
-    const modal = document.getElementById('postModal');
-    if (modal) {
-        modal.remove();
-        document.body.style.overflow = 'auto';
-    }
-}
-
-// Fechar modal com tecla ESC
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        closePostModal();
-    }
-});
-
-// Função para atualizar a sidebar com os posts
-function updateSidebar() {
-    const sidebarTemas = document.getElementById('sidebar-temas');
-    const sidebarArquivo = document.getElementById('sidebar-arquivo');
-    
-    if (sidebarTemas) {
-        sidebarTemas.innerHTML = blogPosts.map(post => 
-            `<li><a href="#${post.id}">${post.titulo}</a></li>`
-        ).join('');
+    if (av.video) {
+      // vídeo próprio: o avatar acena sozinho, mudo e em laço
+      var video = document.createElement('video');
+      video.src = av.video;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-label', 'Avatar animado da Sara acenando com uma xícara de café');
+      if (av.poster) video.poster = av.poster;
+      if (!movimentoReduzido) video.autoplay = true;
+      video.addEventListener('canplay', function () {
+        var foto = $('picture', moldura);
+        if (foto) foto.remove();
+      }, { once: true });
+      moldura.insertBefore(video, moldura.firstChild);
+      if (play) {
+        if (!movimentoReduzido) play.hidden = true;
+        play.addEventListener('click', function () { video.play(); play.hidden = true; });
+      }
+      return;
     }
 
-    if (sidebarArquivo) {
-        // Agrupar posts por mês
-        const meses = {};
-        blogPosts.forEach(post => {
-            const partes = post.data.split(' de ');
-            if (partes.length >= 3) {
-                const mes = `${partes[1]} ${partes[2]}`;
-                if (!meses[mes]) meses[mes] = 0;
-                meses[mes]++;
-            }
-        });
-
-        sidebarArquivo.innerHTML = Object.keys(meses).map(mes => 
-            `<li><a href="#blog">${mes} (${meses[mes]})</a></li>`
-        ).join('');
+    if (!av.canva) { if (play) play.hidden = true; return; }
+    if (play) {
+      play.addEventListener('click', function () {
+        moldura.classList.add('tocando');
+        moldura.innerHTML = '<iframe title="Design do diário da Estudante Sara" src="' + esc(av.canva) +
+          '" allowfullscreen="allowfullscreen" allow="fullscreen; autoplay"></iframe>';
+      });
     }
-}
+  })();
 
-// ===== ATUALIZAR ANO NO FOOTER =====
-if (document.getElementById('year')) {
-    document.getElementById('year').textContent = new Date().getFullYear();
-}
+  /* ---------------------------- capa: números ---------------------------- */
+  (function () {
+    var atual = Number(perfil.semestreAtual) || 1;
+    var total = Number(perfil.totalSemestres) || 12;
+    var elSem = $('#numSemestre');
+    var elNota = $('#numSemestreNota');
+    var elCracha = $('#crachaSemestre');
+    var elFerr = $('#numFerramentas');
+    if (elSem) elSem.textContent = atual;
+    if (elCracha) elCracha.textContent = atual + 'º';
+    if (elNota) {
+      var nota = 'de ' + total;
+      if (atual * 2 > total && atual < total) nota += ' — mais da metade do caminho';
+      else if (atual * 2 === total) nota += ' — exatamente na metade';
+      else if (atual >= total) nota += ' — reta final';
+      elNota.textContent = nota;
+    }
+    if (elFerr && D.ferramentas) elFerr.textContent = D.ferramentas.length;
 
-// ===== NAVEGAÇÃO SUAVE =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
+    var elDias = $('#numDias');
+    if (!elDias || !perfil.inicioMedicina) return;
+    var dias = Math.max(0, Math.floor((Date.now() - dataDe(perfil.inicioMedicina).getTime()) / 86400000));
+    function mostrar(n) { elDias.textContent = Math.round(n).toLocaleString('pt-BR'); }
+    if (movimentoReduzido || !('IntersectionObserver' in window)) { mostrar(dias); return; }
+    mostrar(0);
+    var visto = new IntersectionObserver(function (entradas) {
+      if (!entradas[0].isIntersecting) return;
+      visto.disconnect();
+      var inicio = null;
+      var duracao = 1600;
+      function passo(agora) {
+        if (inicio === null) inicio = agora;
+        var t = Math.min(1, (agora - inicio) / duracao);
+        mostrar(dias * (1 - Math.pow(1 - t, 4)));
+        if (t < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }, { threshold: .4 });
+    visto.observe(elDias);
+  })();
 
-// ===== SISTEMA DE COMENTÁRIOS COM FORMSPREE =====
+  /* ============================== HISTÓRIAS ============================== */
+  var posts = (D.posts || []).slice().sort(function (a, b) {
+    return a.data < b.data ? 1 : a.data > b.data ? -1 : 0;
+  });
+  var temas = [];
+  posts.forEach(function (p) { if (temas.indexOf(p.categoria) === -1) temas.push(p.categoria); });
 
-// Contador de caracteres
-const commentTextarea = document.getElementById('commentText');
-const charCount = document.getElementById('charCount');
+  posts.forEach(function (p, i) {
+    var paragrafos = (p.conteudo || []).filter(function (c) { return typeof c === 'string'; });
+    var texto = paragrafos.map(textoPuro).join(' ');
+    var resumo = '';
+    for (var k = 0; k < paragrafos.length && resumo.length < 150; k++) {
+      resumo += (resumo ? ' ' : '') + textoPuro(paragrafos[k]);
+    }
+    p.numero = posts.length - i;
+    p.texto = texto;
+    p.minutos = Math.max(1, Math.round(texto.split(/\s+/).length / 200));
+    p.resumo = cortar(resumo, 230);
+    p.tom = TONS[Math.max(0, temas.indexOf(p.categoria)) % TONS.length];
+    p.indice = norm([p.titulo, p.categoria, p.selo || '', texto].join(' '));
+  });
 
-if (commentTextarea && charCount) {
-    commentTextarea.addEventListener('input', function() {
-        charCount.textContent = this.value.length;
-    });
-}
+  function postPorId(id) {
+    for (var i = 0; i < posts.length; i++) if (posts[i].id === id) return posts[i];
+    return null;
+  }
 
-// Envio do formulário
-const commentForm = document.getElementById('commentForm');
-const formStatus = document.getElementById('formStatus');
+  function metaPost(p) {
+    return '<p class="meta">' +
+      '<span><time datetime="' + esc(p.data) + '">' + dataLonga(p.data) + '</time></span>' +
+      '<span>' + icone('relogio') + p.minutos + ' min de leitura</span>' +
+      '</p>';
+  }
 
-if (commentForm) {
-    commentForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitButton = commentForm.querySelector('button[type="submit"]');
-        const originalText = submitButton.textContent;
-        
-        // Desabilitar botão durante envio
-        submitButton.disabled = true;
-        submitButton.textContent = 'Enviando...';
-        formStatus.style.display = 'none';
-        
-        try {
-            const formData = new FormData(commentForm);
-            
-            const response = await fetch(commentForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-            
-            if (response.ok) {
-                // Sucesso
-                formStatus.className = 'success';
-                formStatus.textContent = '✅ Mensagem enviada com sucesso! Aparecerá após aprovação.';
-                formStatus.style.display = 'block';
-                commentForm.reset();
-                if (charCount) charCount.textContent = '0';
-                
-                // Scroll suave para o status
-                formStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
-                // Esconder mensagem após 8 segundos
-                setTimeout(() => {
-                    formStatus.style.display = 'none';
-                }, 8000);
-            } else {
-                throw new Error('Erro ao enviar');
-            }
-        } catch (error) {
-            // Erro
-            formStatus.className = 'error';
-            formStatus.textContent = '❌ Erro ao enviar mensagem. Tente novamente.';
-            formStatus.style.display = 'block';
-            
-            setTimeout(() => {
-                formStatus.style.display = 'none';
-            }, 8000);
-        } finally {
-            // Reabilitar botão
-            submitButton.disabled = false;
-            submitButton.textContent = originalText;
-        }
-    });
-}
+  function htmlDestaque(p, ehMaisRecente) {
+    return '<article class="destaque tom-' + p.tom + '" data-revela>' +
+      '<div class="destaque__corpo">' +
+        (ehMaisRecente ? '<p class="destaque__recente mao">a mais recente</p>' : '') +
+        '<span class="selo-tema">' + esc(p.selo || p.categoria) + ' · ' + esc(p.categoria) + '</span>' +
+        '<h3 class="destaque__titulo"><a href="#' + esc(p.id) + '" data-post="' + esc(p.id) + '">' + p.titulo + '</a></h3>' +
+        '<p class="destaque__resumo">' + esc(p.resumo) + '</p>' +
+        metaPost(p) +
+        '<span class="destaque__ler" aria-hidden="true">Ler a história completa <span class="btn__seta">' + icone('seta') + '</span></span>' +
+      '</div>' +
+      '<div class="capa-post" aria-hidden="true">' +
+        (p.capa
+          ? '<img src="' + esc(p.capa) + '" alt="" loading="lazy">'
+          : '<svg class="capa-post__brilho"><use href="#i-brilho"/></svg>' +
+            '<span class="capa-post__num">' + doisDigitos(p.numero) + '</span>' +
+            '<span class="capa-post__nota mao">história nº ' + p.numero + '</span>') +
+      '</div>' +
+    '</article>';
+  }
 
-// ===== INICIALIZAR POSTS QUANDO A PÁGINA CARREGAR =====
-document.addEventListener('DOMContentLoaded', renderBlogPosts);
+  function htmlLinha(p, i) {
+    return '<article class="historia tom-' + p.tom + '" data-revela style="--i:' + Math.min(i, 5) + '">' +
+      '<span class="historia__num" aria-hidden="true">' + doisDigitos(p.numero) + '</span>' +
+      '<div class="historia__corpo">' +
+        '<span class="selo-tema">' + esc(p.selo || p.categoria) + ' · ' + esc(p.categoria) + '</span>' +
+        '<h3 class="historia__titulo"><a href="#' + esc(p.id) + '" data-post="' + esc(p.id) + '">' + p.titulo + '</a></h3>' +
+        '<p class="historia__resumo">' + esc(cortar(p.resumo, 150)) + '</p>' +
+        metaPost(p) +
+      '</div>' +
+      '<span class="historia__seta" aria-hidden="true">' + icone('seta') + '</span>' +
+    '</article>';
+  }
 
-// Se o DOM já estiver carregado, renderiza imediatamente
-if (document.readyState !== 'loading') {
-    renderBlogPosts();
-}
+  var filtro = { termo: '', tema: 'todos', mes: 'todos' };
+  var listaHistorias = $('#historiasLista');
+  var statusHistorias = $('#historiasStatus');
 
-// ===== MENU HAMBURGUER MOBILE =====
-const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-const navLinks = document.querySelector('.nav-links');
-
-if (mobileMenuToggle && navLinks) {
-    // Toggle menu ao clicar no botão
-    mobileMenuToggle.addEventListener('click', function() {
-        this.classList.toggle('active');
-        navLinks.classList.toggle('active');
-
-        // Atualizar aria-expanded
-        const isExpanded = navLinks.classList.contains('active');
-        this.setAttribute('aria-expanded', isExpanded);
-
-        // Prevenir scroll quando menu está aberto
-        document.body.style.overflow = isExpanded ? 'hidden' : '';
-    });
-
-    // Fechar menu ao clicar em um link
-    const menuLinks = navLinks.querySelectorAll('a');
-    menuLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            mobileMenuToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-        });
+  function renderHistorias() {
+    if (!listaHistorias) return;
+    var termo = norm(filtro.termo.trim());
+    var filtrando = !!termo || filtro.tema !== 'todos' || filtro.mes !== 'todos';
+    var achados = posts.filter(function (p) {
+      return (!termo || p.indice.indexOf(termo) !== -1) &&
+        (filtro.tema === 'todos' || p.categoria === filtro.tema) &&
+        (filtro.mes === 'todos' || p.data.slice(0, 7) === filtro.mes);
     });
 
-    // Fechar menu ao clicar fora
-    document.addEventListener('click', function(event) {
-        const isClickInsideMenu = navLinks.contains(event.target);
-        const isClickOnToggle = mobileMenuToggle.contains(event.target);
+    if (!achados.length) {
+      listaHistorias.innerHTML = '<div class="vazio">' +
+        '<p class="mao">nada por aqui…</p>' +
+        '<p>Nenhuma história combina com esse filtro. Que tal tentar outra palavra?</p>' +
+        '<button class="btn btn--contorno" type="button" data-limpar>Limpar filtros</button>' +
+        '</div>';
+    } else {
+      var html = htmlDestaque(achados[0], !filtrando);
+      if (achados.length > 1) {
+        html += '<div class="historias__indice">' + achados.slice(1).map(htmlLinha).join('') + '</div>';
+      }
+      listaHistorias.innerHTML = html;
+    }
+    if (statusHistorias) {
+      statusHistorias.textContent = achados.length === 1 ? '1 história encontrada' : achados.length + ' histórias encontradas';
+    }
+    observarRevelacoes(listaHistorias);
+  }
 
-        if (!isClickInsideMenu && !isClickOnToggle && navLinks.classList.contains('active')) {
-            mobileMenuToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-        }
+  function fichas(caixa, itens, chave) {
+    if (!caixa) return;
+    caixa.innerHTML = itens.map(function (item) {
+      return '<button class="ficha" type="button" data-valor="' + esc(item.valor) + '" aria-pressed="' +
+        (filtro[chave] === item.valor) + '">' + esc(item.rotulo) + '</button>';
+    }).join('');
+    caixa.onclick = function (e) {
+      var botao = e.target.closest('.ficha');
+      if (!botao) return;
+      filtro[chave] = botao.getAttribute('data-valor');
+      $$('.ficha', caixa).forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
+      renderHistorias();
+    };
+  }
+
+  function montarFiltros() {
+    fichas($('#categoryFilters'), [{ valor: 'todos', rotulo: 'Todos' }].concat(temas.map(function (t) {
+      return { valor: t, rotulo: t };
+    })), 'tema');
+
+    var meses = {};
+    posts.forEach(function (p) { var m = p.data.slice(0, 7); meses[m] = (meses[m] || 0) + 1; });
+    fichas($('#archiveFilters'), [{ valor: 'todos', rotulo: 'Tudo' }].concat(Object.keys(meses).sort().reverse().map(function (m) {
+      return { valor: m, rotulo: mesAno(m + '-01') + ' (' + meses[m] + ')' };
+    })), 'mes');
+  }
+
+  var campoBlog = $('#blogSearch');
+  if (campoBlog) {
+    campoBlog.addEventListener('input', function () {
+      filtro.termo = campoBlog.value;
+      renderHistorias();
     });
-
-    // Fechar menu com tecla ESC
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
-            mobileMenuToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-        }
+  }
+  if (listaHistorias) {
+    listaHistorias.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-limpar]')) return;
+      filtro = { termo: '', tema: 'todos', mes: 'todos' };
+      if (campoBlog) campoBlog.value = '';
+      montarFiltros();
+      renderHistorias();
     });
-}
+  }
 
-// ===== BOTÃO VOLTAR AO TOPO =====
-const scrollToTopButton = document.querySelector('.scroll-to-top');
+  /* ============================== MODO LEITURA ============================== */
+  var leitor = $('#leitor');
+  var leitorPagina = $('#leitorPagina');
+  var leitorProgresso = $('#leitorProgresso');
+  var leitorEmpilhado = false;
+  var tituloDoSite = document.title;
 
-if (scrollToTopButton) {
-    // Mostrar/ocultar botão baseado no scroll
-    window.addEventListener('scroll', function() {
-        if (window.pageYOffset > 300) {
-            scrollToTopButton.classList.add('visible');
-        } else {
-            scrollToTopButton.classList.remove('visible');
-        }
-    });
+  function enderecoDoPost(id) {
+    return location.origin + location.pathname + '#' + id;
+  }
 
-    // Scroll suave para o topo ao clicar
-    scrollToTopButton.addEventListener('click', function() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
+  function htmlCompartilhar(p) {
+    var url = encodeURIComponent(enderecoDoPost(p.id));
+    var texto = encodeURIComponent(textoPuro(p.titulo) + ' - Estudante Sara');
+    var nativo = navigator.share
+      ? '<button type="button" data-acao="compartilhar">' + icone('compartilhar') + 'Compartilhar</button>'
+      : '';
+    return '<div class="compartilhar">' +
+      '<span class="compartilhar__rotulo">Passe adiante</span>' +
+      nativo +
+      '<a href="https://wa.me/?text=' + texto + '%20' + url + '" target="_blank" rel="noopener noreferrer">' + icone('whatsapp') + 'WhatsApp</a>' +
+      '<a href="https://twitter.com/intent/tweet?text=' + texto + '&url=' + url + '" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no X (Twitter)">' + icone('x') + 'X</a>' +
+      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + url + '" target="_blank" rel="noopener noreferrer">' + icone('facebook') + 'Facebook</a>' +
+      '<button type="button" data-acao="copiar">' + icone('link') + 'Copiar link</button>' +
+    '</div>';
+  }
 
-// ===== ANIMAÇÕES DE ENTRADA =====
-// Observer para animar elementos quando entram na viewport
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+  function htmlLeitor(p) {
+    var i = posts.indexOf(p);
+    var maisNova = posts[i - 1];
+    var maisAntiga = posts[i + 1];
+    var primeiro = true;
 
-const fadeInObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Aplicar animação de entrada aos cards
-document.addEventListener('DOMContentLoaded', function() {
-    const elementsToAnimate = document.querySelectorAll('.daily-entry, .highlight-card, .timeline-item, .comment-entry');
-
-    elementsToAnimate.forEach((el, index) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-        fadeInObserver.observe(el);
-    });
-});
-
-// ===== TOGGLE DE MODO ESCURO =====
-const themeToggle = document.querySelector('.theme-toggle');
-const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-// Carregar preferência salva ou usar preferência do sistema
-const currentTheme = localStorage.getItem('theme') || (prefersDarkScheme.matches ? 'dark' : 'light');
-if (currentTheme === 'dark') {
-    document.body.classList.add('dark-mode');
-}
-
-if (themeToggle) {
-    themeToggle.addEventListener('click', function() {
-        document.body.classList.toggle('dark-mode');
-        const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-        localStorage.setItem('theme', theme);
-    });
-}
-
-// ===== BARRA DE PROGRESSO DE LEITURA =====
-const readingProgress = document.getElementById('readingProgress');
-
-if (readingProgress) {
-    window.addEventListener('scroll', function() {
-        const windowHeight = window.innerHeight;
-        const documentHeight = document.documentElement.scrollHeight;
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-        const scrollPercentage = (scrollTop / (documentHeight - windowHeight)) * 100;
-        readingProgress.style.width = scrollPercentage + '%';
-    });
-}
-
-// ===== SISTEMA DE BUSCA E FILTROS DO BLOG =====
-let currentCategory = 'all';
-let searchTerm = '';
-
-// Função para inicializar filtros de categoria
-function initCategoryFilters() {
-    const categoryFiltersContainer = document.getElementById('categoryFilters');
-
-    if (!categoryFiltersContainer) return;
-
-    // Extrair categorias únicas dos posts
-    const categories = ['all', ...new Set(blogPosts.map(post => post.categoria))];
-
-    categoryFiltersContainer.innerHTML = categories.map(cat => {
-        const displayName = cat === 'all' ? 'Todos' : cat;
-        const activeClass = cat === 'all' ? 'active' : '';
-        return `<button class="category-filter ${activeClass}" data-category="${cat}">${displayName}</button>`;
+    var corpo = (p.conteudo || []).map(function (bloco) {
+      if (typeof bloco === 'string') {
+        // letra capitular só quando a abertura tem fôlego para abraçá-la;
+        // abertura curta vira uma chamada em destaque
+        var classe = '';
+        if (primeiro) classe = textoPuro(bloco).length >= 170 ? ' class="capitular"' : ' class="leitor__abre"';
+        primeiro = false;
+        return '<p' + classe + '>' + bloco + '</p>';
+      }
+      if (bloco && bloco.subtitulo) return '<h2 class="leitor__sub">' + bloco.subtitulo + '</h2>';
+      if (bloco && bloco.citacao) return '<blockquote class="leitor__citacao">' + bloco.citacao + '</blockquote>';
+      if (bloco && bloco.foto) {
+        return '<figure class="leitor__foto"><img src="' + esc(bloco.foto) + '" alt="' + esc(bloco.legenda || '') + '" loading="lazy">' +
+          (bloco.legenda ? '<figcaption class="mao">' + esc(bloco.legenda) + '</figcaption>' : '') + '</figure>';
+      }
+      return '';
     }).join('');
 
-    // Adicionar event listeners
-    const filterButtons = categoryFiltersContainer.querySelectorAll('.category-filter');
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            currentCategory = this.dataset.category;
-            filterPosts();
-        });
-    });
-}
-
-// Função para filtrar posts
-function filterPosts() {
-    const allPosts = document.querySelectorAll('.blog-featured, .old-post-card');
-
-    allPosts.forEach(post => {
-        const postTitle = post.querySelector('h3, h4')?.textContent.toLowerCase() || '';
-        const postCategory = post.querySelector('.tag, .badge-small')?.textContent.toLowerCase() || '';
-        const postContent = post.textContent.toLowerCase();
-
-        const matchesSearch = !searchTerm ||
-            postTitle.includes(searchTerm) ||
-            postContent.includes(searchTerm);
-
-        const matchesCategory = currentCategory === 'all' ||
-            postCategory.includes(currentCategory.toLowerCase());
-
-        if (matchesSearch && matchesCategory) {
-            post.style.display = '';
-            post.style.animation = 'fadeInUp 0.4s ease';
-        } else {
-            post.style.display = 'none';
-        }
-    });
-}
-
-// Busca em tempo real
-const blogSearchInput = document.getElementById('blogSearch');
-if (blogSearchInput) {
-    blogSearchInput.addEventListener('input', function(e) {
-        searchTerm = e.target.value.toLowerCase();
-        filterPosts();
-    });
-}
-
-// Inicializar filtros quando os posts forem renderizados
-const originalRenderBlogPosts = renderBlogPosts;
-renderBlogPosts = function() {
-    originalRenderBlogPosts();
-    initCategoryFilters();
-};
-
-// ===== BOTÕES DE COMPARTILHAMENTO SOCIAL =====
-function createShareButtons(postId, postTitle) {
-    const pageUrl = encodeURIComponent(window.location.href.split('#')[0] + '#' + postId);
-    const text = encodeURIComponent(postTitle + ' - Estudante Sara');
-
-    return `
-        <div class="share-buttons">
-            <a href="https://twitter.com/intent/tweet?text=${text}&url=${pageUrl}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="share-button twitter"
-               aria-label="Compartilhar no Twitter">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-                </svg>
-                Twitter
-            </a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=${pageUrl}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="share-button facebook"
-               aria-label="Compartilhar no Facebook">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                </svg>
-                Facebook
-            </a>
-            <a href="https://wa.me/?text=${text}%20${pageUrl}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="share-button whatsapp"
-               aria-label="Compartilhar no WhatsApp">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                </svg>
-                WhatsApp
-            </a>
-            <button class="share-button copy-link" onclick="copyPostLink('${postId}', this)"
-                    aria-label="Copiar link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                </svg>
-                Copiar link
-            </button>
-        </div>
-    `;
-}
-
-// Função para copiar link
-function copyPostLink(postId, button) {
-    const url = window.location.href.split('#')[0] + '#' + postId;
-
-    navigator.clipboard.writeText(url).then(() => {
-        // Feedback visual no botão
-        const originalText = button.innerHTML;
-        button.classList.add('copied');
-        button.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            Copiado!
-        `;
-
-        // Mostrar mensagem flutuante
-        const feedback = document.createElement('div');
-        feedback.className = 'copy-feedback';
-        feedback.textContent = 'Link copiado para a área de transferência!';
-        document.body.appendChild(feedback);
-
-        // Remover após 3 segundos
-        setTimeout(() => {
-            button.classList.remove('copied');
-            button.innerHTML = originalText;
-            feedback.remove();
-        }, 3000);
-    }).catch(() => {
-        alert('Não foi possível copiar o link. Por favor, copie manualmente: ' + url);
-    });
-}
-
-// Adicionar botões de compartilhamento aos posts
-function addShareButtonsToPosts() {
-    // Adicionar ao post em destaque
-    const featuredPost = document.querySelector('.blog-featured');
-    if (featuredPost && blogPosts.length > 0) {
-        const post = blogPosts[0];
-        const shareButtons = createShareButtons(post.id, post.titulo);
-        const signature = featuredPost.querySelector('.signature');
-        if (signature) {
-            signature.insertAdjacentHTML('afterend', shareButtons);
-        }
+    var vizinhos = '';
+    if (maisAntiga || maisNova) {
+      vizinhos = '<nav class="leitor__vizinhos" aria-label="Outras histórias">' +
+        (maisAntiga
+          ? '<a class="vizinho" href="#' + esc(maisAntiga.id) + '" data-post="' + esc(maisAntiga.id) + '"><small>' + icone('seta-volta') + 'história anterior</small><strong>' + maisAntiga.titulo + '</strong></a>'
+          : '') +
+        (maisNova
+          ? '<a class="vizinho vizinho--proxima" href="#' + esc(maisNova.id) + '" data-post="' + esc(maisNova.id) + '"><small>próxima história' + icone('seta') + '</small><strong>' + maisNova.titulo + '</strong></a>'
+          : '') +
+        '</nav>';
     }
-}
 
-// Chamar após renderizar posts
-document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(addShareButtonsToPosts, 100);
-});
+    return '<header class="leitor__cab tom-' + p.tom + '">' +
+        '<span class="leitor__num">história nº ' + p.numero + '</span>' +
+        '<span class="selo-tema">' + esc(p.selo || p.categoria) + ' · ' + esc(p.categoria) + '</span>' +
+        '<h1 class="leitor__titulo" id="leitorTitulo" tabindex="-1">' + p.titulo + '</h1>' +
+        '<p class="meta"><span>Publicado em <time datetime="' + esc(p.data) + '">' + dataLonga(p.data) + '</time></span>' +
+        '<span>' + icone('relogio') + p.minutos + ' min de leitura</span></p>' +
+      '</header>' +
+      '<div class="leitor__divisor" aria-hidden="true"><svg><use href="#i-lavanda"/></svg></div>' +
+      (p.capa ? '<figure class="leitor__capa"><img src="' + esc(p.capa) + '" alt=""></figure>' : '') +
+      '<div class="leitor__texto">' + corpo + '</div>' +
+      (p.assinatura ? '<p class="leitor__assinatura mao">' + p.assinatura + '</p>' : '') +
+      htmlCompartilhar(p) +
+      '<div class="leitor__cta"><p>' + (p.cta || 'Gostou? Me conta o que achou!') + '</p>' +
+        '<button class="btn btn--cheio" type="button" data-acao="comentar"><span>Deixa um comentário aqui</span><span class="btn__seta">' + icone('seta') + '</span></button>' +
+      '</div>' +
+      vizinhos;
+  }
 
-// Também adicionar ao modal quando abrir
-const originalOpenPostModal = openPostModal;
-openPostModal = function(postId) {
-    originalOpenPostModal(postId);
+  function progressoLeitor() {
+    if (!leitor || !leitorProgresso) return;
+    var maximo = leitor.scrollHeight - leitor.clientHeight;
+    leitorProgresso.style.transform = 'scaleX(' + (maximo > 0 ? Math.min(1, leitor.scrollTop / maximo) : 0) + ')';
+  }
 
-    // Adicionar botões de compartilhamento ao modal
-    setTimeout(() => {
-        const modal = document.querySelector('.modal-post');
-        const post = blogPosts.find(p => p.id === postId);
+  function mostrarPost(p) {
+    leitorPagina.innerHTML = htmlLeitor(p);
+    leitor.setAttribute('data-post', p.id);
+    document.title = textoPuro(p.titulo) + ' · MedLife';
+    abrirJanela(leitor);
+    leitor.scrollTop = 0;
+    progressoLeitor();
+  }
 
-        if (modal && post) {
-            const existingShare = modal.querySelector('.share-buttons');
-            if (!existingShare) {
-                const shareButtons = createShareButtons(post.id, post.titulo);
-                const signature = modal.querySelector('.signature');
-                if (signature) {
-                    signature.insertAdjacentHTML('afterend', shareButtons);
-                }
-            }
+  function abrirPost(id) {
+    var p = postPorId(id);
+    if (!p || !leitor) return false;
+    mostrarPost(p);
+    history.pushState({ medlifePost: id }, '', '#' + id);
+    leitorEmpilhado = true;
+    return true;
+  }
+
+  function encerrarLeitor() {
+    fecharJanela(leitor);
+    leitorEmpilhado = false;
+    document.title = tituloDoSite;
+  }
+
+  function fecharLeitor() {
+    if (leitorEmpilhado) { history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search);
+    encerrarLeitor();
+  }
+
+  function hashAtual() {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); }
+  }
+
+  // mantém o leitor em sincronia com o endereço (voltar/avançar do navegador, links diretos)
+  function sincronizarComEndereco() {
+    if (!leitor) return;
+    var id = hashAtual();
+    var p = postPorId(id);
+    if (p) {
+      if (!leitor.open || leitor.getAttribute('data-post') !== id) mostrarPost(p);
+      leitorEmpilhado = !!(history.state && history.state.medlifePost);
+    } else if (leitor.open) {
+      encerrarLeitor();
+    }
+  }
+
+  if (leitor) {
+    leitor.addEventListener('scroll', progressoLeitor, { passive: true });
+    leitor.addEventListener('cancel', function (e) { e.preventDefault(); fecharLeitor(); });
+    $('#leitorFechar').addEventListener('click', fecharLeitor);
+    $('#leitorCopiar').addEventListener('click', function () {
+      copiar(enderecoDoPost(leitor.getAttribute('data-post'))).then(function () {
+        avisar('Link copiado para a área de transferência!');
+      }, function () { avisar('Não consegui copiar o link.'); });
+    });
+
+    leitorPagina.addEventListener('click', function (e) {
+      var acao = e.target.closest('[data-acao]');
+      var p = postPorId(leitor.getAttribute('data-post'));
+      if (acao && p) {
+        var tipo = acao.getAttribute('data-acao');
+        if (tipo === 'copiar') {
+          copiar(enderecoDoPost(p.id)).then(function () {
+            avisar('Link copiado para a área de transferência!');
+          }, function () { avisar('Não consegui copiar o link.'); });
+        } else if (tipo === 'compartilhar' && navigator.share) {
+          navigator.share({ title: textoPuro(p.titulo) + ' - Estudante Sara', url: enderecoDoPost(p.id) }).catch(function () {});
+        } else if (tipo === 'comentar') {
+          history.replaceState(null, '', '#comentarios');
+          encerrarLeitor();
+          var alvo = $('#comentarios');
+          if (alvo) alvo.scrollIntoView();
+          var nome = $('#commentName');
+          if (nome) setTimeout(function () { nome.focus({ preventScroll: true }); }, 700);
         }
-    }, 50);
-};
+        return;
+      }
+      var vizinho = e.target.closest('a[data-post]');
+      if (vizinho) {
+        e.preventDefault();
+        var outro = postPorId(vizinho.getAttribute('data-post'));
+        if (!outro) return;
+        history.replaceState(leitorEmpilhado ? { medlifePost: outro.id } : null, '', '#' + outro.id);
+        mostrarPost(outro);
+      }
+    });
+
+    window.addEventListener('popstate', sincronizarComEndereco);
+    window.addEventListener('hashchange', sincronizarComEndereco);
+  }
+
+  // qualquer link de post na página (histórias, diário, capítulos) abre o leitor
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[data-post]');
+    if (!link || (leitor && leitor.contains(link))) return;
+    if (abrirPost(link.getAttribute('data-post'))) e.preventDefault();
+  });
+
+  /* ================================ DIÁRIO ================================ */
+  var dias = (D.diario || []).slice().sort(function (a, b) {
+    return a.data < b.data ? 1 : a.data > b.data ? -1 : 0;
+  });
+  var usados = {};
+  dias.forEach(function (d) {
+    var base = 'dia-' + d.data;
+    usados[base] = (usados[base] || 0) + 1;
+    d.id = usados[base] > 1 ? base + '-' + usados[base] : base;
+  });
+  var PASSO_DIARIO = 6;
+  var diasVisiveis = PASSO_DIARIO;
+  var GIROS = ['-.7deg', '.6deg', '-.3deg', '.8deg', '-.5deg', '.4deg'];
+  var listaDiario = $('#diarioLista');
+  var maisDiario = $('#diarioMais');
+
+  function htmlDia(d, i) {
+    var p = d.post ? postPorId(d.post) : null;
+    var fotos = (d.fotos || []).map(function (f) {
+      return '<button type="button" data-foto="' + esc(f) + '" data-legenda="' + esc(d.titulo) + '" aria-label="Ampliar foto do dia"><img src="' + esc(f) + '" alt="" loading="lazy"></button>';
+    }).join('');
+    return '<article class="dia tom-' + TONS[i % TONS.length] + '" id="' + esc(d.id) + '" style="--giro:' + GIROS[i % GIROS.length] + '">' +
+      '<p class="dia__data"><span class="dia__num">' + dataDe(d.data).getDate() + '</span>' +
+      '<span class="dia__sem"><time datetime="' + esc(d.data) + '">' + diaSemana(d.data) + '</time></span></p>' +
+      '<h3 class="dia__titulo">' + d.titulo + '</h3>' +
+      '<p class="dia__texto">' + d.texto + '</p>' +
+      (fotos ? '<div class="dia__fotos">' + fotos + '</div>' : '') +
+      (p ? '<a class="link-seta" href="#' + esc(p.id) + '" data-post="' + esc(p.id) + '">Ler o relato completo ' + icone('seta') + '</a>' : '') +
+    '</article>';
+  }
+
+  function renderDiario() {
+    if (!listaDiario) return;
+    var mostrar = dias.slice(0, diasVisiveis);
+    var grupos = [];
+    mostrar.forEach(function (d, i) {
+      var chave = d.data.slice(0, 7);
+      var grupo = grupos[grupos.length - 1];
+      if (!grupo || grupo.chave !== chave) {
+        grupo = { chave: chave, itens: [] };
+        grupos.push(grupo);
+      }
+      grupo.itens.push(htmlDia(d, i));
+    });
+    listaDiario.innerHTML = grupos.map(function (g) {
+      var total = g.itens.length;
+      return '<section class="mes" data-revela aria-label="' + esc(mesAno(g.chave + '-01')) + '">' +
+        '<header class="mes__rotulo">' +
+          '<h3 class="mes__nome">' + nomeMes(g.chave + '-01') + '</h3>' +
+          '<p class="mes__ano">' + g.chave.slice(0, 4) + '</p>' +
+          '<p class="mes__conta mao">' + total + (total === 1 ? ' registro' : ' registros') + '</p>' +
+        '</header>' +
+        '<div class="mes__dias">' + g.itens.join('') + '</div>' +
+      '</section>';
+    }).join('');
+    if (maisDiario) maisDiario.hidden = diasVisiveis >= dias.length;
+    observarRevelacoes(listaDiario);
+  }
+
+  var botaoMaisDiario = $('#diarioMaisBotao');
+  if (botaoMaisDiario) {
+    botaoMaisDiario.addEventListener('click', function () {
+      diasVisiveis += PASSO_DIARIO;
+      renderDiario();
+    });
+  }
+
+  function irParaDia(id) {
+    if (!document.getElementById(id)) { diasVisiveis = dias.length; renderDiario(); }
+    var alvo = document.getElementById(id);
+    if (!alvo) return;
+    var mes = alvo.closest('.mes');
+    if (mes) mes.classList.add('visivel');
+    alvo.scrollIntoView({ block: 'center' });
+    alvo.classList.remove('achado');
+    void alvo.offsetWidth;
+    alvo.classList.add('achado');
+  }
+
+  /* ================================ JORNADA ================================ */
+  var capitulos = D.capitulos || [];
+  var capAtivo = 0;
+  var indiceCaps = $('#capitulosIndice');
+  var paginaCaps = $('#capitulosPagina');
+  var trilhaPontos = $('#trilhaPontos');
+
+  function capituloDoSemestre(s) {
+    for (var i = 0; i < capitulos.length; i++) {
+      if ((capitulos[i].semestres || []).indexOf(s) !== -1) return i;
+    }
+    return -1;
+  }
+
+  function htmlCapitulo(c, i) {
+    var citacao = '';
+    if (c.citacao && c.citacao.texto) {
+      var origem = c.citacao.post ? postPorId(c.citacao.post) : null;
+      citacao = '<blockquote class="pagina__citacao">' + icone('aspas') +
+        '<p>' + c.citacao.texto + '</p>' +
+        (origem
+          ? '<footer>— da história <a href="#' + esc(origem.id) + '" data-post="' + esc(origem.id) + '">“' + origem.titulo + '”</a></footer>'
+          : '') +
+        '</blockquote>';
+    }
+    var modulos = (c.modulos || []).length
+      ? '<ol class="modulos">' + c.modulos.map(function (m) {
+          return '<li><span class="modulos__quando">' + esc(m.quando || '') + '</span>' +
+            '<div><h4>' + m.titulo + '</h4>' + (m.texto ? '<p>' + m.texto + '</p>' : '') + '</div></li>';
+        }).join('') + '</ol>'
+      : '';
+    var links = (c.links || []).length
+      ? '<div class="pagina__links">' + c.links.map(function (l) {
+          var alvo = l.post ? '#' + l.post : l.href;
+          return '<a class="btn btn--contorno" href="' + esc(alvo) + '"' + (l.post ? ' data-post="' + esc(l.post) + '"' : '') + '>' + esc(l.rotulo) + '</a>';
+        }).join('') + '</div>'
+      : '';
+
+    return '<div class="pagina" role="tabpanel" id="painel-' + esc(c.id) + '" aria-labelledby="aba-' + esc(c.id) + '" tabindex="0">' +
+      '<span class="pagina__marca" aria-hidden="true">' + (ROMANOS[i] || i + 1) + '</span>' +
+      '<p class="cap"><span>' + esc(c.periodo || '') + '</span>' + esc(c.rotulo || '') + (c.atual ? ' · agora' : '') + '</p>' +
+      '<h3 class="pagina__titulo">' + c.titulo + '</h3>' +
+      '<div class="pagina__texto">' + (c.texto || []).map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
+      citacao + modulos +
+      (c.emEscrita ? '<p class="pagina__rascunho mao">' + icone('lapis') + 'este capítulo ainda está sendo escrito…</p>' : '') +
+      links +
+      '<div class="pagina__nav">' +
+        '<button class="link-seta link-seta--volta" type="button" data-cap="' + (i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>' + icone('seta-volta') + 'capítulo anterior</button>' +
+        '<button class="link-seta" type="button" data-cap="' + (i + 1) + '"' + (i === capitulos.length - 1 ? ' disabled' : '') + '>próximo capítulo' + icone('seta') + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function escolherCapitulo(i, opcoes) {
+    if (!capitulos[i] || !indiceCaps || !paginaCaps) return;
+    capAtivo = i;
+    $$('.aba', indiceCaps).forEach(function (aba, k) {
+      var ativa = k === i;
+      aba.setAttribute('aria-selected', String(ativa));
+      aba.tabIndex = ativa ? 0 : -1;
+      if (ativa && opcoes && opcoes.foco) aba.focus({ preventScroll: true });
+      if (ativa && aba.scrollIntoView && indiceCaps.scrollWidth > indiceCaps.clientWidth) {
+        indiceCaps.scrollTo({ left: aba.offsetLeft - indiceCaps.offsetLeft - 20, behavior: movimentoReduzido ? 'auto' : 'smooth' });
+      }
+    });
+    paginaCaps.innerHTML = htmlCapitulo(capitulos[i], i);
+    if (trilhaPontos) {
+      var semestres = capitulos[i].semestres || [];
+      $$('.trilha__ponto', trilhaPontos).forEach(function (li, k) {
+        li.classList.toggle('escolhido', semestres.indexOf(k + 1) !== -1);
+      });
+    }
+    if (opcoes && opcoes.rolar) {
+      var topo = paginaCaps.getBoundingClientRect().top;
+      if (topo < 70 || topo > window.innerHeight * .6) {
+        (window.innerWidth <= 960 ? indiceCaps : paginaCaps).scrollIntoView({ block: 'start' });
+      }
+    }
+  }
+
+  function montarJornada() {
+    if (!indiceCaps || !paginaCaps || !capitulos.length) return;
+    var atual = Number(perfil.semestreAtual) || 1;
+    var total = Number(perfil.totalSemestres) || 12;
+
+    indiceCaps.innerHTML = capitulos.map(function (c, i) {
+      return '<button class="aba" type="button" role="tab" id="aba-' + esc(c.id) + '" aria-controls="painel-' + esc(c.id) + '" aria-selected="false" tabindex="-1" data-cap="' + i + '">' +
+        '<span class="aba__num" aria-hidden="true">' + (ROMANOS[i] || i + 1) + '</span>' +
+        '<span class="aba__rotulo">' + esc(c.rotulo) + (c.atual ? '<span class="aba__agora">agora</span>' : '') + '</span>' +
+        '<span class="aba__periodo">' + esc(c.periodo || '') + '</span>' +
+      '</button>';
+    }).join('');
+
+    if (trilhaPontos) {
+      var pontos = '';
+      for (var s = 1; s <= total; s++) {
+        var estado = s < atual ? 'feito' : s === atual ? 'agora' : 'futuro';
+        var cap = capituloDoSemestre(s);
+        var rotulo = s + 'º semestre' + (estado === 'agora' ? ' (agora)' : estado === 'futuro' ? ' (ainda por vir)' : '');
+        pontos += '<li class="trilha__ponto ' + estado + '"><button type="button" ' +
+          (cap === -1 ? 'disabled ' : 'data-cap="' + cap + '" ') +
+          'aria-label="' + rotulo + '" title="' + rotulo + '">' + s + '</button></li>';
+      }
+      trilhaPontos.innerHTML = pontos;
+      trilhaPontos.style.gridTemplateColumns = 'repeat(' + total + ', minmax(0, 1fr))';
+      var alvoFeito = total > 1 ? (atual - 1) / (total - 1) : 0;
+      requestAnimationFrame(function () { trilhaPontos.style.setProperty('--feito', String(Math.min(1, Math.max(0, alvoFeito)))); });
+      var ciclos = $('.trilha__ciclos');
+      if (ciclos && total !== 12) ciclos.hidden = true;
+    }
+
+    var resumo = $('#trilhaResumo');
+    if (resumo) {
+      var fase = total === 12 ? (atual <= 4 ? ' · ciclo básico' : atual <= 8 ? ' · ciclo clínico' : ' · internato') : '';
+      resumo.textContent = 'Semestre ' + atual + ' de ' + total + fase;
+    }
+
+    var secao = $('#jornada');
+    secao.addEventListener('click', function (e) {
+      var gatilho = e.target.closest('[data-cap]');
+      if (!gatilho || gatilho.disabled) return;
+      var destino = Number(gatilho.getAttribute('data-cap'));
+      var veioDaAba = gatilho.classList.contains('aba');
+      escolherCapitulo(destino, { rolar: !veioDaAba, foco: false });
+    });
+
+    indiceCaps.addEventListener('keydown', function (e) {
+      var passo = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      var destino = passo ? (capAtivo + passo + capitulos.length) % capitulos.length
+        : e.key === 'Home' ? 0 : e.key === 'End' ? capitulos.length - 1 : null;
+      if (destino === null) return;
+      e.preventDefault();
+      escolherCapitulo(destino, { foco: true });
+    });
+
+    var botaoAgora = $('#irParaAgora');
+    if (botaoAgora) {
+      var iAgora = -1;
+      capitulos.forEach(function (c, i) { if (c.atual) iAgora = i; });
+      if (iAgora === -1) botaoAgora.hidden = true;
+      else botaoAgora.addEventListener('click', function () { escolherCapitulo(iAgora, { rolar: true }); });
+    }
+
+    escolherCapitulo(0);
+  }
+
+  /* ============================== FERRAMENTAS ============================== */
+  function montarFerramentas() {
+    var caixa = $('#ferramentasLista');
+    var itens = D.ferramentas || [];
+    if (!caixa || !itens.length) return;
+    caixa.innerHTML = itens.map(function (f, i) {
+      var larga = f.destaque || f.noturno;
+      return '<article class="ferramenta tom-' + (f.noturno ? 'mel' : TONS[i % TONS.length]) +
+        (larga ? ' ferramenta--larga' : '') + (f.noturno ? ' tema-noite' : '') + '" data-revela style="--i:' + (i % 3) + '">' +
+        '<div class="ferramenta__topo">' +
+          '<span class="ferramenta__icone">' + icone(f.icone || 'planner') + '</span>' +
+          '<span class="ferramenta__tipo">' + esc(f.tipo || '') + '</span>' +
+          '<span class="ferramenta__num" aria-hidden="true">nº ' + doisDigitos(i + 1) + '</span>' +
+        '</div>' +
+        '<h3><a href="' + esc(f.href) + '">' + esc(f.nome) + '</a></h3>' +
+        '<p>' + esc(f.descricao || '') + '</p>' +
+        '<span class="ferramenta__ir" aria-hidden="true">' + esc(f.chamada || 'Abrir') + icone('seta') + '</span>' +
+        (larga ? '<svg class="ico ferramenta__fantasma" aria-hidden="true"><use href="#i-' + esc(f.icone || 'planner') + '"/></svg>' : '') +
+      '</article>';
+    }).join('');
+
+    var rodape = $('#rodapeFerramentas');
+    if (rodape) {
+      rodape.innerHTML = itens.map(function (f) {
+        return '<li><a href="' + esc(f.href) + '">' + esc(f.nome) + '</a></li>';
+      }).join('');
+    }
+  }
+
+  /* ============================ ÁLBUM E FOTOS ============================ */
+  var janelaFoto = $('#fotoAmpliada');
+  var galeria = [];
+  var fotoAtual = 0;
+
+  function mostrarFoto(i) {
+    if (!galeria.length || !janelaFoto) return;
+    fotoAtual = (i + galeria.length) % galeria.length;
+    var f = galeria[fotoAtual];
+    var img = $('#fotoAmpliadaImg');
+    img.src = f.foto;
+    img.alt = f.legenda || '';
+    $('#fotoAmpliadaLegenda').textContent = f.legenda || '';
+    var varias = galeria.length > 1;
+    $('#fotoAnterior').hidden = !varias;
+    $('#fotoProxima').hidden = !varias;
+    abrirJanela(janelaFoto);
+  }
+
+  function montarAlbum() {
+    var fotos = D.album || [];
+    var secao = $('#album');
+    var grade = $('#albumLista');
+    if (!secao || !grade || !fotos.length) return;
+    secao.hidden = false;
+    $$('[data-so-com-album]').forEach(function (el) { el.hidden = false; });
+    var giros = ['-2deg', '1.5deg', '-1deg', '2.2deg', '-1.6deg'];
+    grade.innerHTML = fotos.map(function (f, i) {
+      return '<button class="polaroide mao" type="button" data-album="' + i + '" style="--giro:' + giros[i % giros.length] + '" data-revela>' +
+        '<img src="' + esc(f.foto) + '" alt="' + esc(f.legenda || 'Foto do álbum') + '" loading="lazy">' +
+        '<span>' + esc(f.legenda || '') + '</span>' +
+        (f.data ? '<small>' + mesAno(f.data) + '</small>' : '') +
+      '</button>';
+    }).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var doAlbum = e.target.closest('[data-album]');
+    if (doAlbum) {
+      galeria = (D.album || []).slice();
+      mostrarFoto(Number(doAlbum.getAttribute('data-album')));
+      return;
+    }
+    var avulsa = e.target.closest('[data-foto]');
+    if (avulsa) {
+      var grupo = $$('[data-foto]', avulsa.parentNode);
+      galeria = grupo.map(function (b) { return { foto: b.getAttribute('data-foto'), legenda: b.getAttribute('data-legenda') }; });
+      mostrarFoto(grupo.indexOf(avulsa));
+    }
+  });
+  if (janelaFoto) {
+    $('#fotoAnterior').addEventListener('click', function () { mostrarFoto(fotoAtual - 1); });
+    $('#fotoProxima').addEventListener('click', function () { mostrarFoto(fotoAtual + 1); });
+    janelaFoto.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') mostrarFoto(fotoAtual - 1);
+      if (e.key === 'ArrowRight') mostrarFoto(fotoAtual + 1);
+    });
+  }
+
+  /* ================================ RECADOS ================================ */
+  function montarRecados() {
+    var mural = $('#recadosLista');
+    var itens = D.recados || [];
+    if (!mural) return;
+    var giros = ['-1.2deg', '1deg', '-.6deg', '1.4deg'];
+    var tons = ['lav', 'mel', 'salvia', 'rosa'];
+    mural.innerHTML = itens.map(function (r, i) {
+      return '<article class="recado tom-' + tons[i % tons.length] + (r.autora ? ' recado--autora' : '') + '" style="--giro:' + giros[i % giros.length] + '; --i:' + (i % 4) + '" data-revela>' +
+        '<p class="recado__autor">' + esc(r.autor || 'Visitante') + (r.autora ? ' <small>autora</small>' : '') + '</p>' +
+        (r.titulo ? '<h3>' + esc(r.titulo) + '</h3>' : '') +
+        '<p>' + esc(r.texto || '') + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  // Formulário (Formspree)
+  (function () {
+    var form = $('#commentForm');
+    var status = $('#formStatus');
+    var campo = $('#commentText');
+    var conta = $('#charCount');
+    if (campo && conta) {
+      campo.addEventListener('input', function () { conta.textContent = campo.value.length; });
+    }
+    if (!form || !status) return;
+
+    var some;
+    function dizer(tipo, texto) {
+      status.className = tipo;
+      status.textContent = texto;
+      status.hidden = false;
+      clearTimeout(some);
+      some = setTimeout(function () { status.hidden = true; }, 9000);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var botao = form.querySelector('button[type="submit"]');
+      var rotulo = botao.querySelector('span');
+      var original = rotulo.textContent;
+      botao.disabled = true;
+      rotulo.textContent = 'Enviando...';
+      status.hidden = true;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (resposta) {
+        if (!resposta.ok) throw new Error('Erro ao enviar');
+        dizer('success', '✅ Mensagem enviada com sucesso! Aparecerá após aprovação.');
+        form.reset();
+        if (conta) conta.textContent = '0';
+      }).catch(function () {
+        dizer('error', '❌ Erro ao enviar mensagem. Tente novamente.');
+      }).then(function () {
+        botao.disabled = false;
+        rotulo.textContent = original;
+      });
+    });
+  })();
+
+  /* ================================= BUSCA ================================= */
+  var janelaBusca = $('#busca');
+  var campoBusca = $('#buscaInput');
+  var caixaResultados = $('#buscaResultados');
+  var acervo = null;
+  var resultados = [];
+  var selecionado = 0;
+
+  function montarAcervo() {
+    acervo = [];
+    posts.forEach(function (p) {
+      acervo.push({ tipo: 'História', tom: 'lav', titulo: textoPuro(p.titulo), texto: p.texto, ir: function () { abrirPost(p.id); } });
+    });
+    dias.forEach(function (d) {
+      acervo.push({ tipo: 'Diário', tom: 'rosa', titulo: textoPuro(d.titulo), texto: dataLonga(d.data) + ' — ' + textoPuro(d.texto), ir: function () { irParaDia(d.id); } });
+    });
+    capitulos.forEach(function (c, i) {
+      var texto = (c.texto || []).concat((c.modulos || []).map(function (m) { return m.titulo + '. ' + (m.texto || ''); })).map(textoPuro).join(' ');
+      acervo.push({ tipo: 'Jornada', tom: 'mel', titulo: c.rotulo + ' — ' + textoPuro(c.titulo), texto: (c.periodo || '') + ' · ' + texto, ir: function () { escolherCapitulo(i, { rolar: true }); $('#capitulosPagina').scrollIntoView({ block: 'center' }); } });
+    });
+    (D.ferramentas || []).forEach(function (f) {
+      acervo.push({ tipo: 'Ferramenta', tom: 'salvia', titulo: f.nome, texto: (f.tipo || '') + ' · ' + (f.descricao || ''), ir: function () { location.href = f.href; } });
+    });
+    [
+      ['Sobre mim', 'Deixa eu me apresentar melhor', '#sobre'],
+      ['Além dos livros', 'Amizades, congressos, ligas e autocuidado', '#student-life'],
+      ['Recados', 'Vamos conversar? Deixe um comentário', '#comentarios']
+    ].forEach(function (s) {
+      acervo.push({ tipo: 'Seção', tom: '', titulo: s[0], texto: s[1], ir: function () { $(s[2]).scrollIntoView(); } });
+    });
+    acervo.forEach(function (item) {
+      item.nTitulo = norm(item.titulo);
+      item.nTexto = norm(item.texto);
+    });
+  }
+
+  function destacar(original, normalizado, termo, janela) {
+    var pos = normalizado.indexOf(termo);
+    if (pos === -1) return esc(janela ? cortar(original, janela) : original);
+    var inicio = 0;
+    var fim = original.length;
+    if (janela && original.length > janela) {
+      inicio = Math.max(0, pos - Math.floor(janela / 3));
+      fim = Math.min(original.length, inicio + janela);
+    }
+    return (inicio > 0 ? '…' : '') +
+      esc(original.slice(inicio, pos)) +
+      '<mark>' + esc(original.slice(pos, pos + termo.length)) + '</mark>' +
+      esc(original.slice(pos + termo.length, fim)) +
+      (fim < original.length ? '…' : '');
+  }
+
+  function marcarSelecionado(rolar) {
+    $$('.resultado', caixaResultados).forEach(function (el, i) {
+      var ativo = i === selecionado;
+      el.setAttribute('aria-selected', String(ativo));
+      if (ativo && rolar) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function renderBusca() {
+    if (!acervo) montarAcervo();
+    var termo = norm(campoBusca.value.trim());
+    var html = '';
+
+    if (!termo) {
+      resultados = acervo.filter(function (item) { return item.tipo === 'História'; }).slice(0, 3)
+        .concat(acervo.filter(function (item) { return item.tipo === 'Ferramenta'; }).slice(0, 3));
+      html = '<p class="busca__grupo">Para começar</p>';
+    } else {
+      resultados = acervo.map(function (item) {
+        var noTitulo = item.nTitulo.indexOf(termo) !== -1;
+        var noTexto = item.nTexto.indexOf(termo) !== -1;
+        return noTitulo || noTexto ? { item: item, peso: noTitulo ? 0 : 1 } : null;
+      }).filter(Boolean).sort(function (a, b) { return a.peso - b.peso; }).map(function (r) { return r.item; }).slice(0, 12);
+      if (!resultados.length) {
+        caixaResultados.innerHTML = '<div class="busca__nada"><span class="mao">hmm, nada…</span>Não achei “' + esc(campoBusca.value.trim()) + '” por aqui. Tenta outra palavra?</div>';
+        return;
+      }
+    }
+
+    selecionado = 0;
+    html += resultados.map(function (item, i) {
+      return '<button class="resultado' + (item.tom ? ' tom-' + item.tom : '') + '" type="button" role="option" data-resultado="' + i + '" aria-selected="' + (i === 0) + '">' +
+        '<span class="resultado__tipo">' + item.tipo + '</span>' +
+        '<span class="resultado__titulo">' + destacar(item.titulo, item.nTitulo, termo) + '</span>' +
+        '<span class="resultado__trecho">' + destacar(item.texto, item.nTexto, termo, 110) + '</span>' +
+      '</button>';
+    }).join('');
+    caixaResultados.innerHTML = html;
+  }
+
+  function abrirBusca() {
+    if (!janelaBusca) return;
+    if (leitor && leitor.open) return;
+    $$('dialog[open]').forEach(fecharJanela);
+    campoBusca.value = '';
+    renderBusca();
+    abrirJanela(janelaBusca);
+    campoBusca.focus();
+  }
+
+  function usarResultado(i) {
+    var item = resultados[i];
+    if (!item) return;
+    fecharJanela(janelaBusca);
+    // espera a janela fechar para a página poder rolar até o destino
+    setTimeout(item.ir, 30);
+  }
+
+  if (janelaBusca) {
+    $('#abrirBusca').addEventListener('click', abrirBusca);
+    campoBusca.addEventListener('input', renderBusca);
+    campoBusca.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!resultados.length) return;
+        selecionado = (selecionado + (e.key === 'ArrowDown' ? 1 : -1) + resultados.length) % resultados.length;
+        marcarSelecionado(true);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        usarResultado(selecionado);
+      }
+    });
+    caixaResultados.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-resultado]');
+      if (el) usarResultado(Number(el.getAttribute('data-resultado')));
+    });
+    caixaResultados.addEventListener('mousemove', function (e) {
+      var el = e.target.closest('[data-resultado]');
+      if (!el) return;
+      var i = Number(el.getAttribute('data-resultado'));
+      if (i !== selecionado) { selecionado = i; marcarSelecionado(false); }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var digitando = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+    if ((e.key === '/' && !digitando && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      if (document.querySelector('dialog[open]') && !(janelaBusca && janelaBusca.open)) return;
+      e.preventDefault();
+      abrirBusca();
+    }
+  });
+
+  /* ============================ SUMÁRIO (menu) ============================ */
+  var sumario = $('#sumario');
+  var botaoSumario = $('#abrirSumario');
+  if (sumario && botaoSumario) {
+    botaoSumario.addEventListener('click', function () { abrirJanela(sumario); });
+    sumario.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      e.preventDefault();
+      var destino = link.getAttribute('href');
+      fecharJanela(sumario);
+      setTimeout(function () {
+        var alvo = $(destino);
+        if (alvo) alvo.scrollIntoView();
+        history.replaceState(history.state, '', destino);
+      }, 30);
+    });
+  }
+
+  // botões "fechar" e clique fora (nas janelas que não ocupam a tela toda)
+  document.addEventListener('click', function (e) {
+    var fechar = e.target.closest('[data-fechar]');
+    if (fechar) { fecharJanela(fechar.closest('dialog')); return; }
+    if (e.target === janelaBusca || e.target === janelaFoto) fecharJanela(e.target);
+  });
+
+  /* ======================== ROLAGEM: topo, progresso ======================== */
+  var topo = $('#topo');
+  var barra = $('#readingProgress');
+  var subir = $('#voltarTopo');
+  var esperando = false;
+
+  function aoRolar() {
+    esperando = false;
+    var y = window.pageYOffset || raiz.scrollTop;
+    var maximo = raiz.scrollHeight - window.innerHeight;
+    if (topo) topo.classList.toggle('rolou', y > 8);
+    if (barra) barra.style.transform = 'scaleX(' + (maximo > 0 ? Math.min(1, y / maximo) : 0) + ')';
+    if (subir) subir.classList.toggle('visivel', y > 700);
+  }
+  window.addEventListener('scroll', function () {
+    if (esperando) return;
+    esperando = true;
+    requestAnimationFrame(aoRolar);
+  }, { passive: true });
+  window.addEventListener('resize', aoRolar);
+  if (subir) {
+    subir.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  }
+
+  /* =================== revelações e seção ativa no menu =================== */
+  var observadorRevela = null;
+  if ('IntersectionObserver' in window && !movimentoReduzido) {
+    observadorRevela = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('visivel');
+        observadorRevela.unobserve(entrada.target);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  }
+  function observarRevelacoes(base) {
+    $$('[data-revela]:not(.visivel)', base).forEach(function (el) {
+      if (observadorRevela) observadorRevela.observe(el);
+      else el.classList.add('visivel');
+    });
+  }
+
+  function montarEspiaoDoMenu() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = $$('.nav a[data-secao]');
+    var espiao = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute('data-secao') === entrada.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) {
+      var secao = document.getElementById(a.getAttribute('data-secao'));
+      if (secao) espiao.observe(secao);
+    });
+    var capa = $('#inicio');
+    if (capa) {
+      new IntersectionObserver(function (entradas) {
+        if (entradas[0].isIntersecting) links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      }, { rootMargin: '-45% 0px -50% 0px' }).observe(capa);
+    }
+  }
+
+  /* ================================ partida ================================ */
+  var ano = $('#year');
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  montarFiltros();
+  renderHistorias();
+  renderDiario();
+  montarJornada();
+  montarFerramentas();
+  montarAlbum();
+  montarRecados();
+  observarRevelacoes(document);
+  montarEspiaoDoMenu();
+  aoRolar();
+  sincronizarComEndereco();
+
+  // links antigos (#modulo, #ferramentas, #comentário) continuam funcionando
+  if (hashAtual() === 'comentário') {
+    var recados = $('#comentarios');
+    if (recados) recados.scrollIntoView();
+  }
+})();

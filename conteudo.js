@@ -52,6 +52,29 @@ window.MEDLIFE = {
      Opcional em cada post:  capa: "fotos/arquivo.jpg"                        */
   posts: [
     {
+      id: "post-de-volta-setimo-semestre",
+      selo: "De volta",
+      titulo: "Sumi, surtei e sobrevivi: do 5º ao 7º semestre",
+      data: "2026-12-12",
+      categoria: "Jornada",
+      conteudo: [
+        "Olá, littledocs! Como estão por aí?<br> Quanto tempo eu não apareço neste cantinho, né?",
+        "Quando criei este blog, a minha intenção sempre foi abrir as portas da minha rotina e conversar de verdade com vocês sobre a LOUCURA — sim, em caps lock — que é cursar Medicina (e eu sei, galera, foi uma escolha totalmente minha!). O problema é que acabei me fechando no meu pequeno mundo de Cecília, naquela ilusão doce de que daria conta da vida acadêmica, da saúde mental e ainda conseguiria atualizar vocês em tempo real. Spoiler: não deu.",
+        "Mas cá estou eu de volta! E, para compensar o sumiço, vou tentar resumir em uma linha cronológica como foi essa verdadeira batalha mundial que travei até aqui — sabendo muito bem que ainda é só o começo, né?",
+        "Tudo começou quando criei o blog, bem no início do 5º semestre. Só ele já chegou como uma avalanche de matérias novas, sem contar a pressão de sentir que a coisa estava ficando cada vez mais séria. A gente tenta respirar, organizar o cronograma, mas quando pisca...",
+        "Veio o 6º semestre emendando nessa onda gigante. Gente, os dias ficaram bem mais apertados, a carga horária pesou, mas, ao mesmo tempo, foi uma fase tão gostosa! Sabe quando você sente que está realmente entrando no ritmo e se apaixonando ainda mais pelo curso? Passou tão rápido que, JURO, eu quase não consegui aproveitar direito :'(",
+        'E aí... chegou o 7º semestre.<br> Ele veio todo fantasiado de "vai ser tranquilo, moleza". Olhamos a grade e vimos que tínhamos três dias de folga na semana. Na minha cabeça, o plano era perfeito: "Nossa, que maravilha! Vou colocar tudo em dia, estudar com calma, treinar, ter vida social". Inocente! A realidade bateu na porta com uma montanha interminável de conteúdo para pouquíssima vida e tempo de estudo.',
+        { citacao: '"MAS SARA, E OS TRÊS DIAS LIVRES?"' },
+        "GENTE, TRÊS DIAS NÃO SÃO NADA! TRÊS DIAS, MEU SENHOR! É tanta matéria acumulada, tanto caso clínico, tanta coisa para revisar que esses dias evaporam em segundos. Era muito conteúdo e pouco tempo para mim, para a vida, para a família. Foi literalmente surto atrás de surto — aquele clássico momento em que você olha para a pilha de PDFs e só consegue rir de nervoso.",
+        "Sem brincadeira, acho que foi o semestre que mais me assustou até agora. É o momento em que a ficha cai de vez sobre a responsabilidade que estamos assumindo. Mas eu consegui, galera! Sobrevivi a ele — e, sendo bem sincera, psicologicamente eu nem sei explicar como aguentei firme até o último dia de prova.",
+        "Agora, o modo férias está oficialmente ativado! Meu objetivo principal é descansar a mente, recuperar as horas de sono perdidas e recarregar as energias. Mas, junto com esse descanso, já começa a minha preparação focada para o ENAMED. Mais um vilão gigante entrando na minha história — mas vai dar certo!",
+        "Prometo tentar não sumir por tanto tempo de novo, porque dividir esse caos com vocês deixa tudo muito mais leve. Me contem nos comentários em que semestre vocês estão ou qual foi a fase mais surtada da faculdade para vocês!",
+        "É isso, pessoal. Me sigam para acompanhar os próximos capítulos dessa jornada!"
+      ],
+      assinatura: "Beijos da Littledoc.",
+      cta: "Em que semestre você está? Me conta aqui!"
+    },
+    {
       id: "post-ia-medicina",
       selo: "Reflexão",
       titulo: "IA nos estudos: vilã ou aliada?",

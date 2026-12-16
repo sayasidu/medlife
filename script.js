@@ -646,6 +646,73 @@
     return -1;
   }
 
+  // um módulo de tutoria pode vir só como nome ("Carcinogênese") ou como bloco comentado
+  function moduloDe(m) { return typeof m === 'string' ? { titulo: m } : (m || {}); }
+
+  // a linha do tempo do semestre: tutorias, PIC, habilidades médicas e extensionista
+  function htmlGrade(g) {
+    if (!g) return '';
+    var paradas = [];
+    var tutorias = (g.tutorias || []).map(moduloDe);
+    if (tutorias.length) {
+      paradas.push({
+        tom: 'lav',
+        rotulo: 'Tutorias',
+        corpo: '<ol class="grade__modulos">' + tutorias.map(function (m, k) {
+          return '<li><span class="grade__num">Módulo ' + (k + 1) + (m.quando ? ' · ' + esc(m.quando) : '') + '</span>' +
+            '<p class="grade__nome">' + (m.titulo || '') + '</p>' +
+            (m.texto ? '<p class="grade__nota">' + m.texto + '</p>' : '') + '</li>';
+        }).join('') + '</ol>'
+      });
+    }
+    if (g.pic) paradas.push({ tom: 'salvia', rotulo: 'PIC', corpo: '<p class="grade__nome">' + g.pic + '</p>' });
+    var hab = g.habilidades;
+    if (hab && (hab.nome || (hab.itens || []).length)) {
+      paradas.push({
+        tom: 'mel',
+        rotulo: 'Habilidades',
+        corpo: (hab.nome ? '<p class="grade__nome">' + hab.nome + '</p>' : '') +
+          ((hab.itens || []).length
+            ? '<ul class="grade__itens">' + hab.itens.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>'
+            : '')
+      });
+    }
+    if (g.extensionista) paradas.push({ tom: 'rosa', rotulo: 'Extensão', corpo: '<p class="grade__nome">' + g.extensionista + '</p>' });
+    if (g.fecho) {
+      var f = moduloDe(g.fecho);
+      paradas.push({
+        tom: '',
+        rotulo: 'Fecho',
+        corpo: (f.quando ? '<span class="grade__num">' + esc(f.quando) + '</span>' : '') +
+          '<p class="grade__nome">' + (f.titulo || '') + '</p>' +
+          (f.texto ? '<p class="grade__nota">' + f.texto + '</p>' : '')
+      });
+    }
+    if (!paradas.length) return '';
+    return '<div class="grade">' +
+      '<p class="grade__cab">a grade do semestre</p>' +
+      '<ol class="grade__paradas">' + paradas.map(function (p) {
+        return '<li class="grade__parada' + (p.tom ? ' tom-' + p.tom : '') + '">' +
+          '<h4 class="grade__rotulo">' + p.rotulo + '</h4>' +
+          '<div class="grade__corpo">' + p.corpo + '</div></li>';
+      }).join('') + '</ol>' +
+    '</div>';
+  }
+
+  // tudo o que a grade diz, em texto corrido (para a busca do site)
+  function textoDaGrade(g) {
+    if (!g) return [];
+    var partes = [];
+    (g.tutorias || []).map(moduloDe).forEach(function (m, k) {
+      partes.push('Módulo ' + (k + 1) + ': ' + (m.titulo || '') + '. ' + (m.texto || ''));
+    });
+    if (g.pic) partes.push(g.pic + ' (PIC).');
+    if (g.habilidades) partes.push([g.habilidades.nome || ''].concat(g.habilidades.itens || []).join(', ') + '.');
+    if (g.extensionista) partes.push(g.extensionista + '.');
+    if (g.fecho) { var f = moduloDe(g.fecho); partes.push((f.titulo || '') + '. ' + (f.texto || '')); }
+    return partes;
+  }
+
   function htmlCapitulo(c, i) {
     var citacao = '';
     if (c.citacao && c.citacao.texto) {
@@ -657,11 +724,10 @@
           : '') +
         '</blockquote>';
     }
-    var modulos = (c.modulos || []).length
-      ? '<ol class="modulos">' + c.modulos.map(function (m) {
-          return '<li><span class="modulos__quando">' + esc(m.quando || '') + '</span>' +
-            '<div><h4>' + m.titulo + '</h4>' + (m.texto ? '<p>' + m.texto + '</p>' : '') + '</div></li>';
-        }).join('') + '</ol>'
+    var grade = htmlGrade(c.grade);
+    var bilhete = c.emEscrita
+      ? '<p class="pagina__rascunho mao">' + icone('lapis') +
+        esc(typeof c.emEscrita === 'string' ? c.emEscrita : 'este capítulo ainda está sendo escrito…') + '</p>'
       : '';
     var links = (c.links || []).length
       ? '<div class="pagina__links">' + c.links.map(function (l) {
@@ -671,13 +737,12 @@
       : '';
 
     return '<div class="pagina" role="tabpanel" id="painel-' + esc(c.id) + '" aria-labelledby="aba-' + esc(c.id) + '" tabindex="0">' +
-      '<span class="pagina__marca" aria-hidden="true">' + (ROMANOS[i] || i + 1) + '</span>' +
-      '<p class="cap"><span>' + esc(c.periodo || '') + '</span>' + esc(c.rotulo || '') + (c.atual ? ' · agora' : '') + '</p>' +
+      '<span class="pagina__marca' + (String(ROMANOS[i] || i + 1).length > 3 ? ' pagina__marca--longa' : '') + '" aria-hidden="true">' + (ROMANOS[i] || i + 1) + '</span>' +
+      '<p class="cap"><span>' + esc(c.periodo || '') + '</span>' + esc(c.rotulo || '') +
+        (c.ano ? ' · ' + esc(c.ano) + 'º ano' : '') + (c.atual ? ' · agora' : '') + '</p>' +
       '<h3 class="pagina__titulo">' + c.titulo + '</h3>' +
       '<div class="pagina__texto">' + (c.texto || []).map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
-      citacao + modulos +
-      (c.emEscrita ? '<p class="pagina__rascunho mao">' + icone('lapis') + 'este capítulo ainda está sendo escrito…</p>' : '') +
-      links +
+      citacao + grade + bilhete + links +
       '<div class="pagina__nav">' +
         '<button class="link-seta link-seta--volta" type="button" data-cap="' + (i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>' + icone('seta-volta') + 'capítulo anterior</button>' +
         '<button class="link-seta" type="button" data-cap="' + (i + 1) + '"' + (i === capitulos.length - 1 ? ' disabled' : '') + '>próximo capítulo' + icone('seta') + '</button>' +
@@ -693,8 +758,23 @@
       aba.setAttribute('aria-selected', String(ativa));
       aba.tabIndex = ativa ? 0 : -1;
       if (ativa && opcoes && opcoes.foco) aba.focus({ preventScroll: true });
-      if (ativa && aba.scrollIntoView && indiceCaps.scrollWidth > indiceCaps.clientWidth) {
-        indiceCaps.scrollTo({ left: aba.offsetLeft - indiceCaps.offsetLeft - 20, behavior: movimentoReduzido ? 'auto' : 'smooth' });
+      if (!ativa || !indiceCaps.scrollTo) return;
+      var jeito = movimentoReduzido ? 'auto' : 'smooth';
+      // no celular o índice rola de lado; no computador, quando não cabe na tela, rola para baixo
+      if (indiceCaps.scrollWidth > indiceCaps.clientWidth) {
+        // se a aba abre um ano, o rótulo "2º ano" vem junto para a tela
+        var antes = aba.previousElementSibling;
+        var ancora = antes && antes.classList.contains('capitulos__ano') ? antes : aba;
+        indiceCaps.scrollTo({ left: ancora.offsetLeft - indiceCaps.offsetLeft - 20, behavior: jeito });
+      } else if (indiceCaps.scrollHeight > indiceCaps.clientHeight) {
+        var caixaIndice = indiceCaps.getBoundingClientRect();
+        var caixaAba = aba.getBoundingClientRect();
+        if (caixaAba.top < caixaIndice.top + 40 || caixaAba.bottom > caixaIndice.bottom - 40) {
+          indiceCaps.scrollTo({
+            top: indiceCaps.scrollTop + caixaAba.top - caixaIndice.top - (indiceCaps.clientHeight - aba.offsetHeight) / 2,
+            behavior: jeito
+          });
+        }
       }
     });
     paginaCaps.innerHTML = htmlCapitulo(capitulos[i], i);
@@ -717,11 +797,17 @@
     var atual = Number(perfil.semestreAtual) || 1;
     var total = Number(perfil.totalSemestres) || 12;
 
+    // o índice junta os semestres por ano (1º ano, 2º ano...)
+    var anoDoGrupo = null;
     indiceCaps.innerHTML = capitulos.map(function (c, i) {
-      return '<button class="aba" type="button" role="tab" id="aba-' + esc(c.id) + '" aria-controls="painel-' + esc(c.id) + '" aria-selected="false" tabindex="-1" data-cap="' + i + '">' +
+      var ano = c.ano || null;
+      var grupo = ano && ano !== anoDoGrupo ? '<span class="capitulos__ano" aria-hidden="true">' + esc(ano) + 'º ano</span>' : '';
+      anoDoGrupo = ano;
+      return grupo +
+        '<button class="aba" type="button" role="tab" id="aba-' + esc(c.id) + '" aria-controls="painel-' + esc(c.id) + '" aria-selected="false" tabindex="-1" data-cap="' + i + '">' +
         '<span class="aba__num" aria-hidden="true">' + (ROMANOS[i] || i + 1) + '</span>' +
         '<span class="aba__rotulo">' + esc(c.rotulo) + (c.atual ? '<span class="aba__agora">agora</span>' : '') + '</span>' +
-        '<span class="aba__periodo">' + esc(c.periodo || '') + '</span>' +
+        '<span class="aba__periodo">' + esc(c.periodo || '') + (ano ? '<span class="so-leitor">, ' + esc(ano) + 'º ano</span>' : '') + '</span>' +
       '</button>';
     }).join('');
 
@@ -946,8 +1032,8 @@
       acervo.push({ tipo: 'Diário', tom: 'rosa', titulo: textoPuro(d.titulo), texto: dataLonga(d.data) + ' — ' + textoPuro(d.texto), ir: function () { irParaDia(d.id); } });
     });
     capitulos.forEach(function (c, i) {
-      var texto = (c.texto || []).concat((c.modulos || []).map(function (m) { return m.titulo + '. ' + (m.texto || ''); })).map(textoPuro).join(' ');
-      acervo.push({ tipo: 'Jornada', tom: 'mel', titulo: c.rotulo + ' — ' + textoPuro(c.titulo), texto: (c.periodo || '') + ' · ' + texto, ir: function () { escolherCapitulo(i, { rolar: true }); $('#capitulosPagina').scrollIntoView({ block: 'center' }); } });
+      var texto = (c.texto || []).concat(textoDaGrade(c.grade)).map(textoPuro).join(' ');
+      acervo.push({ tipo: 'Jornada', tom: 'mel', titulo: c.rotulo + ' — ' + textoPuro(c.titulo), texto: (c.periodo || '') + (c.ano ? ' · ' + c.ano + 'º ano' : '') + ' · ' + texto, ir: function () { escolherCapitulo(i, { rolar: true }); $('#capitulosPagina').scrollIntoView({ block: 'center' }); } });
     });
     (D.ferramentas || []).forEach(function (f) {
       acervo.push({ tipo: 'Ferramenta', tom: 'salvia', titulo: f.nome, texto: (f.tipo || '') + ' · ' + (f.descricao || ''), ir: function () { location.href = f.href; } });

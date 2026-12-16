@@ -13,7 +13,8 @@ Tudo o que é texto mora em **um arquivo só: `conteudo.js`**. Não precisa mexe
 | publicar um post               | `conteudo.js` → lista `posts` (cole o novo no topo)         |
 | registrar um dia no diário     | `conteudo.js` → lista `diario`                              |
 | virar o semestre               | `conteudo.js` → `perfil.semestreAtual`                      |
-| escrever um capítulo da jornada | `conteudo.js` → lista `capitulos`                          |
+| escrever um capítulo da jornada | `conteudo.js` → lista `capitulos` (um capítulo por semestre) |
+| montar a grade de um semestre  | `conteudo.js` → `capitulos` → `grade` (tutorias, PIC, habilidades, extensionista) |
 | publicar um recado aprovado    | `conteudo.js` → lista `recados`                             |
 | colocar fotos                  | salve em `fotos/` e siga o `fotos/LEIA-ME.md`               |
 | incluir uma ferramenta nova    | `conteudo.js` → lista `ferramentas` + lista em `medlife-nav.js` |

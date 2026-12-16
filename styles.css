@@ -1491,7 +1491,7 @@ html:not(.js) .risco path { stroke-dashoffset: 0; animation: none; }
 
 .capitulos {
   display: grid;
-  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   align-items: start;
   gap: clamp(20px, 4vw, 56px);
 }
@@ -1499,14 +1499,37 @@ html:not(.js) .risco path { stroke-dashoffset: 0; animation: none; }
   position: sticky;
   top: calc(var(--topo-h) + 24px);
   display: grid;
-  gap: 4px;
+  gap: 2px;
+  /* com um capítulo por semestre o índice ficou comprido: em telas baixas ele rola por dentro */
+  max-height: calc(100vh - var(--topo-h) - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fio-forte) transparent;
+}
+.capitulos__ano {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 16px 2px;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.capitulos__ano::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--fio);
 }
 .aba {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   column-gap: 8px;
-  padding: 13px 16px;
+  padding: 8px 16px;
   border: 0;
   border-radius: 16px;
   background: none;
@@ -1516,19 +1539,21 @@ html:not(.js) .risco path { stroke-dashoffset: 0; animation: none; }
   transition: background-color .3s var(--suave), color .3s var(--suave);
 }
 .aba__num {
-  grid-row: span 2;
+  flex: none;
+  width: 2.4rem;
   font-family: var(--f-titulo);
   font-style: italic;
   font-size: 1.05rem;
   color: var(--tinta-3);
 }
 .aba__rotulo {
+  flex: 1 1 auto;
   font-family: var(--f-titulo);
   font-variation-settings: "SOFT" 100;
-  font-size: 1.22rem;
-  line-height: 1.25;
+  font-size: 1.16rem;
+  line-height: 1.3;
 }
-.aba__periodo { font-size: .76rem; letter-spacing: .06em; color: var(--tinta-3); }
+.aba__periodo { margin-left: auto; font-size: .76rem; letter-spacing: .06em; color: var(--tinta-3); }
 .aba__agora {
   display: inline-block;
   margin-left: 8px;
@@ -1576,6 +1601,10 @@ html:not(.js) .risco path { stroke-dashoffset: 0; animation: none; }
   pointer-events: none;
   user-select: none;
 }
+/* numerais compridos (VIII, XIII) encolhem para não atravessar o título */
+.pagina__marca--longa { font-size: clamp(5.2rem, 11.5vw, 9.4rem); }
+/* a linha "2026/2 — 7º semestre" fica por cima do numeral de fundo */
+.pagina > .cap { position: relative; }
 .pagina__titulo {
   position: relative;
   max-width: 16ch;
@@ -1621,57 +1650,106 @@ html:not(.js) .risco path { stroke-dashoffset: 0; animation: none; }
 .pagina__citacao footer { margin-top: 14px; font-size: .88rem; color: var(--tinta-3); }
 .pagina__citacao footer a { color: var(--lav-funda); font-weight: 600; }
 
-.modulos {
-  margin: 38px 0 0;
+/* a grade do semestre: tutorias, PIC, habilidades e extensionista numa linha do tempo */
+.grade { position: relative; margin-top: 40px; }
+.grade__cab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.grade__cab::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--fio);
+}
+.grade__paradas,
+.grade__modulos,
+.grade__itens {
+  margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: modulo;
 }
-.modulos li {
+.grade__parada {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 132px) minmax(0, 1fr);
   gap: 6px 26px;
   padding: 0 0 30px 30px;
 }
-.modulos li::before {
+.grade__parada::before {
   content: "";
   position: absolute;
-  top: 7px;
+  top: 5px;
   left: 0;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   background: var(--cartao);
-  border: 2.5px solid var(--lav);
+  border: 2.5px solid var(--tom, var(--tinta-3));
 }
-.modulos li::after {
+.grade__parada::after {
   content: "";
   position: absolute;
-  top: 22px;
-  bottom: -4px;
+  top: 20px;
+  bottom: -2px;
   left: 5px;
   width: 1px;
   background: var(--fio-forte);
 }
-.modulos li:last-child { padding-bottom: 0; }
-.modulos li:last-child::after { display: none; }
-.modulos__quando {
-  padding-top: 3px;
+.grade__parada:last-child { padding-bottom: 0; }
+.grade__parada:last-child::after { display: none; }
+.grade__rotulo {
+  padding-top: 2px;
+  font-family: var(--f-texto);
   font-size: .74rem;
   font-weight: 700;
+  line-height: 1.5;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--lav-funda);
+  color: var(--tom-funda, var(--tinta-2));
 }
-.modulos h4 {
+.grade__corpo { min-width: 0; }
+.grade__nome {
   font-family: var(--f-titulo);
   font-variation-settings: "SOFT" 100;
   font-weight: 440;
   font-size: 1.26rem;
   line-height: 1.25;
+  color: var(--tinta);
 }
-.modulos p { margin-top: 6px; color: var(--tinta-2); font-size: 1rem; }
+.grade__nota { margin-top: 6px; color: var(--tinta-2); font-size: 1rem; }
+.grade__num {
+  display: block;
+  margin-bottom: 3px;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.grade__modulos { display: grid; gap: 18px; }
+.grade__itens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.grade__itens li {
+  padding: 5px 14px;
+  border: 1px solid var(--fio-forte);
+  border-radius: 99px;
+  font-size: .86rem;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
 
 .pagina__rascunho {
   display: flex;
@@ -2627,12 +2705,23 @@ kbd:first-child, kbd + kbd { margin-left: 0; }
     margin-inline: calc(var(--margem) * -1);
     padding: 4px var(--margem) 12px;
     overflow-x: auto;
+    max-height: none;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
   .capitulos__indice::-webkit-scrollbar { display: none; }
+  .capitulos__ano {
+    flex: none;
+    align-self: center;
+    margin: 0 2px 0 10px;
+    padding: 0;
+    white-space: nowrap;
+  }
+  .capitulos__ano:first-child { margin-left: 0; }
+  .capitulos__ano::after { display: none; }
   .aba {
     flex: none;
+    display: grid;
     grid-template-columns: auto;
     padding: 10px 18px;
     border: 1px solid var(--fio-forte);
@@ -2641,6 +2730,7 @@ kbd:first-child, kbd + kbd { margin-left: 0; }
   }
   .aba__num { display: none; }
   .aba__rotulo { font-size: 1.06rem; white-space: nowrap; }
+  .aba__periodo { margin-left: 0; }
   .aba[aria-selected="true"] { border-color: var(--mel); box-shadow: inset 0 -3px 0 var(--mel); }
 
   .alem__grade { grid-template-columns: minmax(0, 1fr); gap: 44px; }
@@ -2690,7 +2780,9 @@ kbd:first-child, kbd + kbd { margin-left: 0; }
   .trilha__ciclos span { margin: 0 3px; }
 
   .capitulos__pagina { border-radius: 24px; }
-  .modulos li { grid-template-columns: minmax(0, 1fr); padding-left: 26px; }
+  /* na tela estreita o numeral passa por trás da linha do período: fica mais discreto */
+  .pagina__marca { -webkit-text-stroke-color: var(--fio); }
+  .grade__parada { grid-template-columns: minmax(0, 1fr); padding-left: 26px; }
   .pagina__citacao { padding-left: 0; }
   .pagina__citacao .ico { position: static; margin-bottom: 8px; }
 

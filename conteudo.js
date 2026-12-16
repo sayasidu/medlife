@@ -179,10 +179,25 @@ window.MEDLIFE = {
   ],
 
   /* ---------- A JORNADA, CAPÍTULO POR CAPÍTULO ----------------------------
-     Cada capítulo aceita: texto (parágrafos), citacao, modulos e links.
-     "semestres: [8]" liga o capítulo às bolinhas da trilha de 12 semestres.
-     "emEscrita: true" mostra o bilhete "este capítulo ainda está sendo escrito".
-     "atual: true" marca o capítulo de agora.                                  */
+     Cada semestre é um capítulo. Cada capítulo aceita: texto (parágrafos),
+     citacao, grade e links.
+
+     "ano: 4" .......... junta os capítulos no índice (1º ano, 2º ano...).
+     "semestres: [8]" .. liga o capítulo à bolinha da trilha de 12 semestres.
+     "grade" ........... a linha do tempo do semestre, sempre nesta ordem:
+         tutorias ........ os módulos — o site numera sozinho (Módulo 1, 2, 3)
+         pic ............. o Programa de Interação Comunitária
+         habilidades ..... o nome e a lista de habilidades
+         extensionista ... o Programa Extensionista Integrador
+         fecho ........... opcional: como o semestre terminou
+       Quer comentar um módulo? Troque o nome por um bloco:
+         { titulo: "Clínica da Dor", quando: "Semanas 1-3", texto: "Como foi..." }
+     "emEscrita: true" . mostra o bilhete "este capítulo ainda está sendo escrito".
+                         Para outro recado no bilhete: emEscrita: "seu recado aqui".
+     "atual: true" ..... marca o capítulo de agora.
+
+     VIROU O SEMESTRE? Copie um capítulo inteiro, troque os textos e a grade,
+     passe o "atual: true" para ele e atualize "semestreAtual" lá em cima.      */
   capitulos: [
     {
       id: "prologo",
@@ -210,51 +225,176 @@ window.MEDLIFE = {
         post: "post-inicio-sonho"
       }
     },
+
+    /* ===== 1º ANO · ciclo básico ===== */
     {
-      id: "ciclo-basico",
-      rotulo: "1º ao 4º semestre",
-      periodo: "2023.2 — 2025.1",
-      semestres: [1, 2, 3, 4],
-      titulo: "Ciclo básico",
+      id: "semestre-1",
+      rotulo: "1º semestre",
+      periodo: "2023/2",
+      ano: 1,
+      semestres: [1],
+      titulo: "Primeiros passos",
       texto: [
-        "Dois anos intensos de “meu Deus, onde eu me meti?”. Foi também quando a IA entrou de vez na rotina de estudos e quando conheci o grupo de amigos que virou família — a gente se apelidou de “Greys Anatomy”, com todo o drama que o nome sugere."
+        "Aqui começa o ciclo básico: dois anos intensos de “meu Deus, onde eu me meti?”. Foi também quando a IA entrou de vez na rotina de estudos e quando conheci o grupo de amigos que virou família — a gente se apelidou de “Greys Anatomy”, com todo o drama que o nome sugere."
+      ],
+      grade: {
+        tutorias: [
+          "Iniciação ao Ensino Médico",
+          "Fundamentos da Fisiologia Humana",
+          "Processos Metabólicos"
+        ],
+        pic: "Programa de Interação Comunitária I",
+        habilidades: {
+          nome: "Habilidades Médicas I",
+          itens: [
+            "Habilidades de Comunicação",
+            "Habilidades Laboratoriais",
+            "Habilidades Técnicas",
+            "Habilidades de Informática"
+          ]
+        },
+        extensionista: "Programa Extensionista Integrador I"
+      }
+    },
+    {
+      id: "semestre-2",
+      rotulo: "2º semestre",
+      periodo: "2024/1",
+      ano: 1,
+      semestres: [2],
+      titulo: "Agressão e defesa",
+      texto: [
+        "Segundo semestre do ciclo básico: o corpo funcionando, se defendendo e reagindo ao ambiente — das funções orgânicas às intoxicações."
+      ],
+      grade: {
+        tutorias: [
+          "Funções Orgânicas",
+          "Mecanismos de Agressão e Defesa — Resposta celular e humoral",
+          "Interação com o Meio Ambiente e Intoxicações"
+        ],
+        pic: "Programa de Interação Comunitária II",
+        habilidades: {
+          nome: "Habilidades Médicas II",
+          itens: [
+            "Habilidades de Comunicação",
+            "Habilidades Laboratoriais",
+            "Habilidades Técnicas",
+            "Habilidades de Informática"
+          ]
+        },
+        extensionista: "Programa Extensionista Integrador II"
+      }
+    },
+
+    /* ===== 2º ANO · ciclo básico ===== */
+    {
+      id: "semestre-3",
+      rotulo: "3º semestre",
+      periodo: "2024/2",
+      ano: 2,
+      semestres: [3],
+      titulo: "Do embrião à memória",
+      texto: [
+        "O 2º ano abre acompanhando a vida desde o comecinho: saúde reprodutiva e embriologia, recém-nascido e lactente e, para fechar, fisiologia neuro-sensorial e memória."
+      ],
+      grade: {
+        tutorias: [
+          "Saúde Reprodutiva, Materno-Fetal e Embriologia",
+          "Saúde do Recém-Nascido e Lactente",
+          "Fisiologia Neuro-Sensorial e Memória"
+        ],
+        pic: "Programa de Interação Comunitária III",
+        habilidades: {
+          nome: "Habilidades Médicas III",
+          itens: [
+            "Habilidades em Comunicação",
+            "Habilidades Terapêuticas",
+            "Habilidades Técnicas"
+          ]
+        },
+        extensionista: "Programa Extensionista Integrador III"
+      }
+    },
+    {
+      id: "semestre-4",
+      rotulo: "4º semestre",
+      periodo: "2025/1",
+      ano: 2,
+      semestres: [4],
+      titulo: "Fechando o ciclo básico",
+      texto: [
+        "Último semestre do ciclo básico: carcinogênese, saúde da mulher e saúde do idoso."
       ],
       citacao: {
         texto: "Esses primeiros dois anos passaram voando — intensos, desafiadores, insanos, mas incríveis.",
         post: "post-inicio-sonho"
+      },
+      grade: {
+        tutorias: [
+          "Carcinogênese",
+          "Saúde da Mulher",
+          "Saúde do Idoso"
+        ],
+        pic: "Programa de Interação Comunitária IV",
+        habilidades: {
+          nome: "Habilidades Médicas IV",
+          itens: [
+            "Habilidades Laboratoriais",
+            "Habilidades em Comunicação",
+            "Habilidades Terapêuticas",
+            "Habilidades Técnicas"
+          ]
+        },
+        extensionista: "Programa Extensionista Integrador IV"
       }
     },
+
+    /* ===== 3º ANO · ciclo clínico ===== */
     {
       id: "semestre-5",
       rotulo: "5º semestre",
-      periodo: "2025.2",
+      periodo: "2025/2",
+      ano: 3,
       semestres: [5],
       titulo: "Meu 5º semestre",
       texto: [
         "Deixa eu te contar como foi esse semestre — os módulos, os desafios e aquele mix de emoções que só quem vive sabe."
       ],
-      modulos: [
-        {
-          quando: "Semanas 1-3",
-          titulo: "Fisiologia da Dor",
-          texto: "Revisão de anatomia, fisiologia básica e organização dos materiais principais sobre a dor - módulo tranquilo"
+      grade: {
+        tutorias: [
+          {
+            titulo: "Clínica da Dor",
+            quando: "Semanas 1-3",
+            texto: "Revisão de anatomia, fisiologia básica e organização dos materiais principais sobre a dor - módulo tranquilo"
+          },
+          {
+            titulo: "Clínica do Aparelho Digestivo",
+            quando: "Semanas 3-6",
+            texto: "Tutoria: discussão de casos clínicos do Aparelho Digestório, risadas entre lágrimas, e aquele desespero coletivo que, milagrosamente, acaba dando certo (Assim espero)."
+          },
+          {
+            titulo: "Bases Clínicas da Infectologia",
+            quando: "Semanas 6-8",
+            texto: "Desfile de bactérias, vírus e desesperos. Casos clínicos temperados com esperança ilusória, surtos ocasionais (mentais e infecciosos) e, surpreendentemente, bons resultados no final — milagre ou resistência cruzada, ninguém sabe."
+          }
+        ],
+        pic: "Programa de Interação Comunitária V",
+        habilidades: {
+          nome: "Habilidades Médicas V",
+          itens: [
+            "Habilidades em Técnica Cirúrgica",
+            "Habilidades em Clínica Médica",
+            "Habilidades Terapêuticas",
+            "Habilidades Laboratoriais"
+          ]
         },
-        {
-          quando: "Semanas 3-6",
-          titulo: "Módulo 2 - Clínica do Aparelho Digestório",
-          texto: "Tutoria: discussão de casos clínicos do Aparelho Digestório, risadas entre lágrimas, e aquele desespero coletivo que, milagrosamente, acaba dando certo (Assim espero)."
-        },
-        {
-          quando: "Semanas 6-8",
-          titulo: "Módulo 3 - Bases Clínica da Infectologia",
-          texto: "Desfile de bactérias, vírus e desesperos. Casos clínicos temperados com esperança ilusória, surtos ocasionais (mentais e infecciosos) e, surpreendentemente, bons resultados no final — milagre ou resistência cruzada, ninguém sabe."
-        },
-        {
-          quando: "Semanas 9-10",
+        extensionista: "Programa Extensionista Integrador V",
+        fecho: {
           titulo: "Avaliação & Reflexão",
+          quando: "Semanas 9-10",
           texto: "Provas práticas, portfólios reflexivos e planejamento para o próximo ciclo e choros de alívio ou de desespero."
         }
-      ],
+      },
       links: [
         { rotulo: "Ler “Semana que testou minha sanidade”", post: "post-segundo-mes" },
         { rotulo: "Ver o diário desse semestre", href: "#diario" }
@@ -263,32 +403,82 @@ window.MEDLIFE = {
     {
       id: "semestre-6",
       rotulo: "6º semestre",
-      periodo: "2026.1",
+      periodo: "2026/1",
+      ano: 3,
       semestres: [6],
       titulo: "Saúde mental em pauta",
       texto: [
         "Teve Saúde Mental e Políticas Públicas no caminho. O estudo rendeu até uma linha do tempo da Reforma Psiquiátrica Brasileira — e, no meio do semestre, nasceu a calculadora de leitura."
       ],
+      grade: {
+        tutorias: [
+          "Síndrome Consumptiva",
+          "Bases de Hematologia",
+          "Fundamentos em Saúde Mental"
+        ],
+        pic: "Programa de Interação Comunitária VI",
+        habilidades: {
+          nome: "Habilidades Médicas VI",
+          itens: [
+            "Habilidades em Técnica Cirúrgica",
+            "Habilidades em Clínica Médica",
+            "Habilidades em Saúde Mental"
+          ]
+        },
+        extensionista: "Programa Extensionista Integrador VI"
+      },
       links: [
         { rotulo: "Abrir a linha do tempo da Reforma Psiquiátrica", href: "mindtimeline.html" },
         { rotulo: "Abrir a calculadora de leitura", href: "leitura.html" }
       ],
       emEscrita: true
     },
+
+    /* ===== 4º ANO · ciclo clínico ===== */
     {
       id: "semestre-7",
       rotulo: "7º semestre",
-      periodo: "2026.2",
+      periodo: "2026/2",
+      ano: 4,
       semestres: [7],
       titulo: "Capítulo em andamento",
       texto: [
         "É o capítulo de agora. As histórias ainda estão sendo vividas — e o jogo de instrumentação cirúrgica ganhou versão nova no meio do caminho."
       ],
+      grade: {
+        tutorias: [
+          "Distúrbios Cardiorrespiratórios e Edemas",
+          "Distúrbios Locomotores",
+          "Bases da Neurologia Clínica"
+        ],
+        pic: "Programa de Interação Comunitária VII",
+        habilidades: {
+          nome: "Habilidades Médicas VII",
+          itens: [
+            "Habilidades em Cirurgia Geral",
+            "Habilidades em Clínica Médica",
+            "Habilidades em Pediatria"
+          ]
+        },
+        extensionista: "Programa Extensionista Integrador VII"
+      },
       links: [
         { rotulo: "Jogar a instrumentação cirúrgica", href: "instrumentação.html" }
       ],
       emEscrita: true,
       atual: true
+    },
+    {
+      id: "semestre-8",
+      rotulo: "8º semestre",
+      periodo: "2027/1",
+      ano: 4,
+      semestres: [8],
+      titulo: "Incógnita",
+      texto: [
+        "Por enquanto, o 8º semestre é uma incógnita. Quando a grade sair, ela vem morar aqui."
+      ],
+      emEscrita: "a grade ainda é uma incógnita…"
     }
   ],
 

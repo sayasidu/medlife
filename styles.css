@@ -684,6 +684,8 @@ html:not(.js) .risco path { stroke-dashoffset: 0; animation: none; }
   object-position: 50% 22%;
   transition: scale 1.2s var(--suave);
 }
+/* a imagem da capa encosta no topo do arco, para os óculos não ficarem cortados */
+.retrato__moldura img { object-position: 50% 0; }
 .retrato:hover .retrato__moldura img { scale: 1.04; }
 .retrato__moldura.tocando {
   aspect-ratio: 9 / 16;

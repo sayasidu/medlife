@@ -31,16 +31,22 @@ window.MEDLIFE = {
   },
 
   /* ---------- RETRATO DA CAPA ---------------------------------------------
-     poster ... imagem parada (aparece antes do play)
+     Hoje o retrato é só uma imagem parada (sem botão de play).
+     poster ... a imagem do retrato
      video .... opcional: caminho de um .mp4 na pasta "midia/" (ex.: "midia/sara.mp4").
-                Se preencher, o avatar acena sozinho, sem depender do Canva.
-     canva .... o vídeo do Canva que abre quando alguém dá play                */
+                Se preencher, o avatar se mexe sozinho, sem depender do Canva.
+     canva .... opcional: vídeo do Canva que abre quando alguém dá play.
+                Deixando "video", "canva" e "canvaLink" vazios, o botão de play some.
+
+     Para voltar o vídeo antigo do Canva (avatar de jaleco), é só colar de volta:
+       canva:     "https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?embed",
+       canvaLink: "https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?utm_content=DAG28MSMbDM&utm_campaign=designshare&utm_medium=embeds&utm_source=link"  */
   avatar: {
-    poster: "midia/sara-avatar.jpg",
-    posterWebp: "midia/sara-avatar.webp",
+    poster: "midia/sara-praia.jpg",
+    posterWebp: "midia/sara-praia.webp",
     video: "",
-    canva: "https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?embed",
-    canvaLink: "https://www.canva.com/design/DAG28MSMbDM/P6brzH0sXI97DKGgw-NcSw/watch?utm_content=DAG28MSMbDM&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+    canva: "",
+    canvaLink: ""
   },
 
   /* ---------- HISTÓRIAS (POSTS) -------------------------------------------

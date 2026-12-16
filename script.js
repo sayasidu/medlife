@@ -139,8 +139,12 @@
     var play = $('#retratoPlay');
     var linkCanva = $('#retratoCanva');
     if (!moldura) return;
-    if (linkCanva && av.canvaLink) linkCanva.href = av.canvaLink;
-    if (linkCanva && !av.canvaLink && !av.canva) linkCanva.hidden = true;
+    // o botão de play e o link do Canva nascem escondidos no HTML:
+    // só aparecem se houver vídeo configurado em "avatar" no conteudo.js
+    if (linkCanva) {
+      if (av.canvaLink) linkCanva.href = av.canvaLink;
+      linkCanva.hidden = !av.canvaLink;
+    }
 
     if (av.video) {
       // vídeo próprio: o avatar acena sozinho, mudo e em laço
@@ -159,14 +163,16 @@
       }, { once: true });
       moldura.insertBefore(video, moldura.firstChild);
       if (play) {
-        if (!movimentoReduzido) play.hidden = true;
+        play.hidden = !movimentoReduzido;
         play.addEventListener('click', function () { video.play(); play.hidden = true; });
       }
       return;
     }
 
+    // sem vídeo nenhum: o retrato é só a imagem parada
     if (!av.canva) { if (play) play.hidden = true; return; }
     if (play) {
+      play.hidden = false;
       play.addEventListener('click', function () {
         moldura.classList.add('tocando');
         moldura.innerHTML = '<iframe title="Design do diário da Estudante Sara" src="' + esc(av.canva) +
